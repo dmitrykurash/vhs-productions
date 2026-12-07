@@ -6,9 +6,9 @@
 //      app/src/reel/harness.tsx, which mounts the reel side's View for one effect (?id=B05, see
 //      the harness's header), with the public files it needs linked at the same paths as under
 //      public/. It is for opening in a browser on your own machine (serve app/dist-reel with any
-//      static file server); on the server where the films are made, pages are not opened in a
-//      browser, and the reel side is checked by app/tools/smoke.mjs (npm run check) instead,
-//      and its stacks by app/src/reel/check.mjs (which builds this page first).
+//      static file server). The reel side is checked without a browser by app/tools/smoke.mjs
+//      (npm run check:page) and app/src/reel/check.mjs (npm run check:reel, which builds this
+//      page first).
 //
 //   node app/reel-harness.mjs            build the page (and make the thermal data first if it is missing)
 //   node app/reel-harness.mjs --heat     make the thermal data again

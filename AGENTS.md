@@ -61,7 +61,7 @@ npm run build           # the site as a static folder: app/dist
 npm run catalogue       # rewrite docs/filters.md and docs/filters.json from the code
 npm run check           # types + catalogue + stack rules + engine dry run + export logic. No browser. About 6 minutes.
 npm run check:page      # the editor driven in an emulated DOM. Takes more than 3 GB of memory when run whole; see "Checks".
-npm run check:reel      # browser filters in headless Chrome
+npm run check:reel      # browser filters in an emulated DOM
 npm run check:engine    # the engine's WebGL calls in headless Chrome (slow without a GPU)
 ```
 
@@ -202,8 +202,8 @@ Run what matches what you touched, and say in your report which ones you ran.
 | `npm run check:export` | The export's planning and its errors | node |
 | `npm run catalogue -- --check` | The catalogue matches the code | node |
 | `npm run check:page` | The editor end to end in an emulated DOM | node, more than 3 GB of memory when run whole |
-| `npm run check:reel` | Browser filters mount and draw in headless Chrome | Chrome |
-| `npm run check:engine` | The engine's WebGL calls raise no error for every filter | Chrome; slow on software WebGL |
+| `npm run check:reel` | Browser filters mount in stacks on every kind of footage, and the frames they write for a file are well-formed | node |
+| `npm run check:engine` | The engine's WebGL calls raise no error for every filter | Chrome (set `CHROME` to its path if it is not found); slow on software WebGL |
 
 `npm run check` runs the first five.
 

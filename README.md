@@ -6,6 +6,18 @@
 
 Created by [@dmitrykurash](https://x.com/dmitrykurash).
 
+![The editor: the stack of filters and the list of all 69 on the left, the picture in the middle, the sample footage and the chosen filter's settings on the right](docs/images/editor.jpg)
+
+Some of the looks, one frame each on the sample footage that comes with the repository. Click a picture to open its stack in the editor.
+
+| [![A hand as a relief of bent raster lines, glowing](docs/images/look-b12-hand.jpg)](https://www.vhs.productions/#B12+C05?B12.copies=2&B12.haze=1&C05.bloom=1.3&C05.radius=40) | [![A head in profile drawn in bent vertical raster lines](docs/images/look-b12-profile.jpg)](https://www.vhs.productions/#B12?footage=m-profile) | [![A silhouette in overdriven pink on blue, with scan lines and streaks](docs/images/look-b14.jpg)](https://www.vhs.productions/#B14?state=pinklit) |
+|:---:|:---:|:---:|
+| **B12** scan processor, **C05** bloom | **B12** scan processor | **B14** overdriven studio chain |
+| [![A skull in a helmet off a VHS tape: soft, colour lagging, a tracking band](docs/images/look-vhs-tape.jpg)](https://www.vhs.productions/#A01+A02+A13+C05?A01.soft=1.5&A13.tape=0.6&A13.track=0.25&C05.radius=32&footage=socket) | [![A skull behind a visor, off a worn tape with a wide band of noise](docs/images/look-worn-tape.jpg)](https://www.vhs.productions/#A02+A13?A02.chroma=12&A13.tape=1&A13.track=1&footage=visor) | [![A rider bowed over a motorcycle, off tape on an aperture-grille tube](docs/images/look-tape-on-a-grille.jpg)](https://www.vhs.productions/#A13+E02+C05?A13.tape=0.5&A13.track=0.25&E02.closer=0.03&E02.scale=1.5&E02.depth=1.3&C05.bloom=1&C05.radius=30&footage=wait) |
+| **A01** bandwidth smear, **A02** colour lag, **A13** VHS tape, **C05** bloom | **A02** colour lag, **A13** VHS tape, worn out | **A13** VHS tape, **E02** aperture grille, **C05** bloom |
+| [![A skull from under the chin as halftone dots on an amber monitor](docs/images/look-amber-halftone.jpg)](https://www.vhs.productions/#B07+E05+C05?B07.cell=6&B07.gain=1.5&E05.colour=amber&E05.closer=0&E05.scale=1.5&C05.radius=30&footage=chin) | [![A wall of flame as a thermal camera sees it, on deep scan lines](docs/images/look-thermal.jpg)](https://www.vhs.productions/#B09+E04+C05?B09.gain=0.9&E04.closer=0&E04.scale=1.5&E04.depth=1.3&footage=burst) | [![Two hands about to touch, on a green monitor](docs/images/look-green-monitor.jpg)](https://www.vhs.productions/#E05+C05?E05.closer=0&C05.bloom=1.2&C05.radius=36&footage=m-hands) |
+| **B07** tube halftone, **E05** monochrome monitor, **C05** bloom | **B09** thermal camera, **E04** deep scan lines, **C05** bloom | **E05** monochrome monitor, **C05** bloom |
+
 ## What is in the box
 
 | Group | What is in it | Filters |
@@ -76,7 +88,7 @@ app/           the editor (what runs at vhs.productions)
   src/shell/     the interface
   tools/         the checks
 public/        sample footage, frames and photographs the filters are shown on
-docs/          the catalogue of filters (generated from the code)
+docs/          the catalogue of filters (generated from the code), and this page's pictures
 scripts/       small tools
 ```
 
@@ -85,7 +97,7 @@ scripts/       small tools
 ```bash
 npm run check          # types, the catalogue, the rules of a stack, every number the engine is handed (no browser)
 npm run check:page     # the editor driven end to end in an emulated DOM
-npm run check:reel     # the browser filters, in headless Chrome
+npm run check:reel     # the browser filters, in an emulated DOM
 npm run check:engine   # the engine's WebGL calls, in headless Chrome
 ```
 
