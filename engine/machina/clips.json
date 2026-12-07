@@ -1,0 +1,8 @@
+{
+  "hand": { "count": 97, "w": 752, "h": 560, "fps": 24, "what": "a hand and forearm rising from the bottom of the frame, opening, spreading, turning; dark ground with a shaft of light" },
+  "profile": { "count": 97, "w": 752, "h": 560, "fps": 24, "what": "a woman's head in profile, eyes shut; she turns to the camera and opens them; black ground" },
+  "eye": { "count": 97, "w": 752, "h": 560, "fps": 24, "what": "one eye, very close: shut, opening, looking to one side and the other, at the lens, blinking" },
+  "hands": { "count": 97, "w": 752, "h": 560, "fps": 24, "what": "two hands reaching toward each other from the sides of the frame until the fingertips touch; black ground" },
+  "figure": { "count": 97, "w": 752, "h": 560, "fps": 24, "what": "the black silhouette of a woman, from behind, against a white wall: arms raised, hands through her hair, swaying" },
+  "face": { "count": 97, "w": 752, "h": 560, "fps": 24, "what": "a woman's face to the camera, lit from above: a look, a slow blink, the chin lifted; black ground" }
+}

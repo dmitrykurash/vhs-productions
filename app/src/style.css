@@ -1,0 +1,2257 @@
+/*
+ * The filters tool, an editor. Two typefaces, one weight each (400, nothing bold or italic, nothing
+ * synthesised): DM Mono, in capitals, for every label, name, id, value, button, chip and
+ * heading; DM Sans Regular, as written, for running text (the description and its note, the line
+ * at the foot of the layers, the picture's notices and errors, the export's sentences, the privacy line: the
+ * list is the rule under "running text" below). The capitals are made here (text-transform), so the
+ * strings, the address and the titles keep their own case.
+ *
+ * Nothing is drawn as a line: no borders, outlines, rings, shadows or dividers. Everything is a
+ * filled block on a filled ground, told apart by fill and spacing (greys by depth, nested
+ * radii, 5 px steps). The top bar and the picture sit on the bare
+ * ground, the panels around the picture are blocks of the panel grey, the controls in them a step
+ * lighter, and each state of a control one more step: rest, hover, pressed, then the selection and
+ * keyboard focus. It is monochrome: the one light fill is the primary action (Export, Render,
+ * Download), the selected layer, tile and tab; the only colour is the muted red of an error. Keyboard focus is a change of fill
+ * (#555, or a darker light on what is light); a text field being typed in turns dark.
+ *
+ * The fills: ground #0a0a0a, panel #121212, control #1e1e1e, then
+ * #2a2a2a, #373737, #555555 by depth; text #efefef, dim #959595.
+ *
+ *                 rest     hover    pressed  applied  selected  focus
+ *   a row         panel    #1e1e1e  #2a2a2a  #2a2a2a  #3d3d3d   #555555
+ *   a bar         #1e1e1e  #2a2a2a  #373737                      #555555 (typing: #0a0a0a)
+ *   a layer       #1e1e1e  #2a2a2a  #373737           #efefef   #555555 / #a5a5a5
+ *   on the picture #1e1e1e #2a2a2a  #373737                      #555555 (Play/Pause, fit/fill)
+ *   an option     (list #1e1e1e) hover: inverted, #efefef with #0a0a0a text; current #3d3d3d
+ *   the slider    bar / the part up to the value / the handle:
+ *                 rest #1e1e1e / #2a2a2a / #6b6b6b; hover #2a2a2a / #373737 / #c8c8c8;
+ *                 dragging #2a2a2a / #3d3d3d / #efefef; focus #555555 / #444444 / #efefef
+ *
+ * Radii nest: panels and the picture 14, bars and inputs 10, tiles, layers and small buttons 8, options 6.
+ * Every gap is a step of 5 px.
+ */
+:root {
+  --font: "DM Mono", ui-monospace, Menlo, monospace;
+  /* running text (its @font-face is in index.html, written by app/build.mjs) */
+  --sans: "DM Sans", system-ui, sans-serif;
+  /* the capitals' tracking: they run wide in a mono face, so only a little */
+  --track: 0.03em;
+  --ground: #0a0a0a;
+  --panel: #121212;
+  --fill: #1e1e1e;
+  --fill-hover: #2a2a2a;
+  --fill-press: #373737;
+  /* applied rows, the part of a slider up to its value */
+  --fill-on: #2a2a2a;
+  --fill-on-hover: #333333;
+  /* the selected row, the current option */
+  --fill-strong: #3d3d3d;
+  --fill-strong-hover: #474747;
+  /* keyboard focus, and the part of a focused slider up to its value */
+  --fill-focus: #555555;
+  --fill-focus-on: #444444;
+  /* the primary action, the selected layer, a switch that is on */
+  --light: #efefef;
+  --light-hover: #dcdcdc;
+  --light-press: #b7b7b7;
+  --light-focus: #a5a5a5;
+  --on-light: #0a0a0a;
+  --text: #efefef;
+  --dim: #959595;
+  --faint: #6b6b6b;
+  --red: #ff6d60;
+  /* the cream of the mark's spine label (cassette-shapes.ts) and of the site's icon; for the
+     interface's light grey: #efefef, then node app/icons.mjs to draw the icon again */
+  --cass-label: #e6dfc8;
+  --h: 36px;
+  --r: 10px;
+  --r-panel: 14px;
+  --r-small: 8px;
+  --pad: 12px;
+  --gap: 5px;
+  --top: 56px;
+  --ease: 0.12s ease;
+  /* the picture's buttons in motion: quick, easing out */
+  --motion: 0.2s cubic-bezier(0.2, 0.8, 0.2, 1);
+  color-scheme: dark;
+  font-synthesis: none;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  font-weight: 400;
+  font-style: normal;
+}
+*:focus,
+*:focus-visible {
+  outline: none;
+}
+html,
+body {
+  height: 100%;
+  margin: 0;
+}
+body {
+  overflow: hidden;
+  background: var(--ground);
+  color: var(--text);
+  font-family: var(--font);
+  font-size: 11px;
+  line-height: 1.45;
+  text-transform: uppercase;
+  letter-spacing: var(--track);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  -webkit-tap-highlight-color: transparent;
+}
+button,
+input,
+textarea,
+select,
+pre {
+  font: inherit;
+  font-weight: 400;
+  color: inherit;
+  letter-spacing: inherit;
+  /* (a browser sets its controls' to none: here they are in capitals like the rest, what is typed too) */
+  text-transform: inherit;
+}
+button,
+input {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: none;
+  box-shadow: none;
+  appearance: none;
+  -webkit-appearance: none;
+}
+button::-moz-focus-inner {
+  border: 0;
+  padding: 0;
+}
+a {
+  color: inherit;
+  text-decoration: none;
+}
+h1,
+h2,
+h3,
+p,
+dl,
+dd,
+pre {
+  margin: 0;
+}
+/* running text: DM Sans, in its own case */
+.about-text,
+.about-note,
+.stack-message,
+.stage-notice,
+.stage-error,
+.list-none,
+.footage-note,
+.footage-why,
+.export-text,
+.export-file,
+.drop-text {
+  font-family: var(--sans);
+  text-transform: none;
+  letter-spacing: normal;
+}
+::selection {
+  background: #4a4a4a;
+  color: var(--text);
+}
+svg {
+  display: block;
+  flex: none;
+}
+/* what cannot be used while a file is made */
+[inert] {
+  opacity: 0.4;
+}
+
+/* scrollbars: a filled thumb, no track */
+.list,
+.layers-rows,
+.panel-side,
+.dropdown-list,
+.stage-error {
+  scrollbar-width: thin;
+  scrollbar-color: #2e2e2e transparent;
+  overscroll-behavior: contain;
+}
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: #2e2e2e;
+  border-radius: 4px;
+}
+
+/* ------------------------------------------------------------------------------- the editor */
+.app {
+  display: grid;
+  grid-template-columns: 260px minmax(0, 1fr) 300px;
+  grid-template-rows: var(--top) minmax(0, 1fr);
+  grid-template-areas:
+    "top top top"
+    "list centre side";
+  gap: var(--gap);
+  height: 100vh;
+  height: 100dvh;
+  padding: var(--gap);
+}
+/* the top bar: no fill of its own, on the bare ground (its controls keep theirs) */
+.top {
+  grid-area: top;
+  position: relative;
+  z-index: 30;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  min-width: 0;
+  padding: 0 0 0 14px;
+  background: transparent;
+}
+/* the mark and the name, two spacing steps apart */
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex: none;
+  min-width: 0;
+}
+.wordmark {
+  flex: none;
+  font-size: 13px;
+  letter-spacing: 0.08em;
+  white-space: nowrap;
+  color: var(--text);
+}
+/*
+ * The mark: a classic VHS cassette, dark, a box of six faces in its proportions (187 x 103 x 25 mm)
+ * turning about its upright axis once in 12 s, tilted 24 degrees forward so that its top edge, the
+ * spine with its cream label, shows along the top as it comes round (face-on the spine is 2.1 px of
+ * the screen, the label 1.6, the front 92 % of its height; at the widest, face-on, 45.3 px against the
+ * 43.6 of its place; at the tallest, near side-on, 40.0 px, 18.5 above its middle and 21.5 below: 2.5
+ * to spare in the phone's bar). The holder gives the perspective
+ * and keeps the face-on size in the bar's layout (the turn never moves the name); the body holds the
+ * faces in 3D; each face is placed from the box's middle and shows only its own side (its back hidden,
+ * so none is seen mirrored). Every face is a drawing (cassette.tsx, of the shapes and fills in
+ * cassette-shapes.ts): the shell dark, the spine a step lighter, the ends and the door's edge a step
+ * darker, so the turn reads as light on a solid. 24 px tall (the cap height of the name is 9 px): it
+ * fits the bar of 56 px (48 on a phone) without moving it.
+ */
+.cassette {
+  --cass-h: 24px;
+  --cass-w: calc(var(--cass-h) * 187 / 103);
+  --cass-d: calc(var(--cass-h) * 25 / 103);
+  position: relative;
+  display: block;
+  flex: none;
+  width: var(--cass-w);
+  height: var(--cass-h);
+  perspective: 200px;
+  pointer-events: none;
+}
+.cassette-body {
+  position: absolute;
+  inset: 0;
+  display: block;
+  transform-style: preserve-3d;
+  transform: rotateX(-24deg) rotateY(0deg);
+  animation: cassette-turn 12s linear infinite;
+}
+@keyframes cassette-turn {
+  from {
+    transform: rotateX(-24deg) rotateY(0deg);
+  }
+  to {
+    transform: rotateX(-24deg) rotateY(360deg);
+  }
+}
+.cassette-face {
+  position: absolute;
+  display: block;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+.cassette-face svg {
+  width: 100%;
+  height: 100%;
+}
+.cassette-front,
+.cassette-back {
+  left: 0;
+  top: 0;
+  width: var(--cass-w);
+  height: var(--cass-h);
+}
+.cassette-front {
+  transform: translateZ(calc(var(--cass-d) / 2));
+}
+.cassette-back {
+  transform: rotateY(180deg) translateZ(calc(var(--cass-d) / 2));
+}
+.cassette-left,
+.cassette-right {
+  left: calc((var(--cass-w) - var(--cass-d)) / 2);
+  top: 0;
+  width: var(--cass-d);
+  height: var(--cass-h);
+}
+.cassette-left {
+  transform: rotateY(-90deg) translateZ(calc(var(--cass-w) / 2));
+}
+.cassette-right {
+  transform: rotateY(90deg) translateZ(calc(var(--cass-w) / 2));
+}
+.cassette-top,
+.cassette-bottom {
+  left: 0;
+  top: calc((var(--cass-h) - var(--cass-d)) / 2);
+  width: var(--cass-w);
+  height: var(--cass-d);
+}
+.cassette-top {
+  transform: rotateX(90deg) translateZ(calc(var(--cass-h) / 2));
+}
+.cassette-bottom {
+  transform: rotateX(-90deg) translateZ(calc(var(--cass-h) / 2));
+}
+.top-actions {
+  display: flex;
+  align-items: center;
+  gap: var(--gap);
+  min-width: 0;
+}
+.top-actions > .dropdown {
+  position: relative;
+  width: 250px;
+}
+/* in the top bar the open options float over the page, under the bar */
+.top-actions .dropdown-drop {
+  position: absolute;
+  top: calc(100% + var(--gap));
+  left: 0;
+  right: 0;
+  z-index: 40;
+  padding: 4px;
+  border-radius: var(--r);
+  background: var(--fill);
+}
+.top-actions .dropdown-drop .dropdown-list {
+  padding: 0;
+}
+.top-actions > .bar {
+  width: auto;
+  padding: 0 18px;
+}
+.panel {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  min-height: 0;
+  overflow: hidden;
+  border-radius: var(--r-panel);
+  background: var(--panel);
+}
+/* the left column: the layers (as tall as their rows, up to about 40 %, then they scroll) above the library (the rest) */
+.left {
+  grid-area: list;
+  display: flex;
+  flex-direction: column;
+  gap: var(--gap);
+  min-width: 0;
+  min-height: 0;
+}
+.panel-list {
+  flex: 1 1 0;
+}
+/* who made the site: one line, a cell like the two above it, as tall as a panel's head (the library gives up the room) */
+.panel-credit {
+  flex: none;
+  flex-direction: row;
+  align-items: center;
+  height: calc(var(--h) + 10px);
+  padding: 0 8px 0 14px;
+  font-size: 10px;
+  letter-spacing: 0.08em;
+  white-space: nowrap;
+}
+.credit-by {
+  color: var(--dim);
+}
+/* the name is the link: in the text colour, a fill under the pointer as every pressable thing has */
+.credit-link {
+  display: flex;
+  align-items: center;
+  height: 28px;
+  padding: 0 6px;
+  border-radius: var(--r-small);
+  color: var(--text);
+  transition: background-color var(--ease);
+}
+.credit-link:hover {
+  background: var(--fill-hover);
+}
+.credit-link:active {
+  background: var(--fill-press);
+}
+.credit-link:focus-visible {
+  background: var(--fill-focus);
+}
+/* the right column scrolls as one: the footage, then the settings (or the export) */
+.panel-side {
+  grid-area: side;
+  gap: 20px;
+  overflow-y: auto;
+  padding: 12px 10px 16px;
+}
+.side-footage,
+.side-settings {
+  display: flex;
+  flex-direction: column;
+  gap: var(--gap);
+  flex: none;
+  min-width: 0;
+}
+/* the middle: only the picture, the whole cell */
+.centre {
+  grid-area: centre;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  min-height: 0;
+}
+
+/* -------------------------------------------------------------------------------- the bar */
+.bar {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex: none;
+  width: 100%;
+  min-width: 0;
+  height: var(--h);
+  padding: 0 var(--pad);
+  overflow: hidden;
+  border-radius: var(--r);
+  background: var(--fill);
+  color: var(--text);
+  text-align: left;
+  white-space: nowrap;
+  cursor: pointer;
+  user-select: none;
+  -webkit-user-select: none;
+  transition: background-color var(--ease), color var(--ease);
+}
+.bar:hover {
+  background: var(--fill-hover);
+}
+.bar:active {
+  background: var(--fill-press);
+}
+/* a slider held (or a press it refused) keeps the hover fill, so the part up to the value still reads */
+.slider:active,
+.slider.is-dragging,
+.stretch:active,
+.stretch.is-dragging {
+  background: var(--fill-hover);
+}
+.bar:focus-visible {
+  background: var(--fill-focus);
+}
+.bar:disabled,
+.bar:disabled:hover {
+  cursor: default;
+  color: var(--faint);
+  background: var(--fill);
+}
+.bar-label {
+  flex: 0 1 auto;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  color: var(--dim);
+}
+.bar:focus-visible .bar-label {
+  color: var(--text);
+}
+.bar-value {
+  flex: 1 1 0;
+  min-width: 0;
+  margin-left: auto;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  text-align: right;
+  color: var(--text);
+}
+.bar-button {
+  justify-content: center;
+  text-align: center;
+}
+/* the primary action: the one light thing of its place */
+.bar.is-primary {
+  background: var(--light);
+  color: var(--on-light);
+}
+.bar.is-primary:hover {
+  background: var(--light-hover);
+}
+.bar.is-primary:active,
+.bar.is-primary.is-pressed {
+  background: var(--light-press);
+}
+.bar.is-primary:focus-visible {
+  background: var(--light-focus);
+}
+.bar.is-primary:disabled,
+.bar.is-primary:disabled:hover {
+  background: var(--fill-hover);
+  color: var(--faint);
+}
+.bar-pair {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: var(--gap);
+  flex: none;
+}
+/* a fact as a bar: nothing happens on it */
+.fact,
+.fact:hover,
+.fact:active {
+  background: var(--fill);
+  cursor: default;
+}
+
+/* ------------------------------------------------------------------- the slider, the stretch */
+.slider,
+.stretch {
+  cursor: ew-resize;
+  touch-action: none;
+}
+.slider-fill,
+.stretch-fill {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  max-width: 100%;
+  background: var(--fill-on);
+  pointer-events: none;
+  transition: background-color var(--ease);
+}
+.slider:hover .slider-fill,
+.stretch:hover .stretch-fill {
+  background: var(--fill-press);
+}
+.slider.is-dragging .slider-fill,
+.stretch.is-dragging .stretch-fill {
+  background: var(--fill-strong);
+}
+.slider:focus-visible .slider-fill,
+.stretch:has(:focus-visible) .stretch-fill {
+  background: var(--fill-focus-on);
+}
+/* the handle: 3 px wide, 20 of the bar's 36 px high, 8 px from its top and bottom (controls.tsx: HANDLE, INSET) */
+.slider-handle,
+.stretch-handle {
+  position: absolute;
+  top: 8px;
+  bottom: 8px;
+  width: 3px;
+  border-radius: 2px;
+  background: var(--faint);
+  pointer-events: none;
+  transition: background-color var(--ease);
+}
+.slider:hover .slider-handle,
+.stretch:hover .stretch-handle {
+  background: #c8c8c8;
+}
+.slider.is-dragging .slider-handle,
+.slider:focus-visible .slider-handle,
+.stretch-handle.is-dragging,
+.stretch-handle:focus-visible {
+  background: var(--light);
+}
+/* a stretch's two handles take the keys: each is a slider of its own */
+.stretch-handle {
+  z-index: 1;
+  pointer-events: auto;
+}
+.stretch:has(:focus-visible) {
+  background: var(--fill-focus);
+}
+.slider .bar-label,
+.slider .bar-value,
+.slider-input,
+.stretch .bar-label,
+.stretch .bar-value {
+  position: relative;
+}
+.slider-value {
+  flex: none;
+  margin-right: -6px;
+  padding: 2px 6px;
+  border-radius: 5px;
+  cursor: text;
+  font-variant-numeric: tabular-nums;
+  transition: background-color var(--ease);
+}
+.slider-value:hover {
+  background: rgba(255, 255, 255, 0.1);
+}
+.slider.is-typing {
+  cursor: default;
+}
+.slider-input {
+  flex: none;
+  width: 9ch;
+  height: 24px;
+  margin-left: auto;
+  margin-right: -6px;
+  padding: 0 6px;
+  border-radius: 5px;
+  background: var(--ground);
+  color: var(--text);
+  text-align: right;
+  cursor: text;
+  user-select: text;
+  -webkit-user-select: text;
+}
+.stretch-value {
+  flex: none;
+  font-variant-numeric: tabular-nums;
+}
+html.is-sliding,
+html.is-sliding * {
+  cursor: ew-resize !important;
+  user-select: none !important;
+  -webkit-user-select: none !important;
+}
+
+/* ---------------------------------------------------------------------------- the progress */
+.progress {
+  position: relative;
+  flex: none;
+  height: 8px;
+  overflow: hidden;
+  border-radius: 4px;
+  background: var(--fill-hover);
+}
+.progress-fill {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  border-radius: 4px;
+  background: var(--light);
+  transition: width 0.2s linear;
+}
+
+/* ---------------------------------------------------------------------------- the dropdown */
+.dropdown {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  flex: none;
+  min-width: 0;
+}
+.dropdown-drop {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+}
+.dropdown.is-open .dropdown-bar {
+  background: var(--fill-hover);
+}
+.dropdown.is-open .dropdown-bar:focus-visible {
+  background: var(--fill-focus);
+}
+/* a dropdown's label gives the choice at least half the bar */
+.dropdown-bar .bar-label {
+  max-width: 50%;
+}
+/* the chevron is the bar's last flex item: centred by the bar, its space to the edge the bar's padding */
+.chevron {
+  color: var(--dim);
+  transition: transform 0.15s ease, color var(--ease);
+}
+.dropdown-bar:hover .chevron,
+.dropdown-bar:focus-visible .chevron {
+  color: var(--text);
+}
+.dropdown.is-open .chevron {
+  transform: rotate(180deg);
+}
+.dropdown-list {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  max-height: 320px;
+  overflow-y: auto;
+  padding: 4px;
+  border-radius: var(--r);
+  background: var(--fill);
+}
+.dropdown-option {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  flex: none;
+  min-height: 30px;
+  padding: 7px 8px;
+  border-radius: 6px;
+  color: var(--dim);
+  line-height: 16px;
+  cursor: pointer;
+  user-select: none;
+  -webkit-user-select: none;
+  transition: background-color 0.1s ease, color 0.1s ease;
+}
+.dropdown-option.is-current {
+  background: var(--fill-strong);
+  color: var(--text);
+}
+/* hover and the arrow keys: inverted */
+.dropdown-option:hover,
+.dropdown-option.is-active,
+.dropdown-option.is-current:hover,
+.dropdown-option.is-current.is-active {
+  background: var(--light);
+  color: var(--on-light);
+}
+.dropdown-option:active {
+  background: var(--light-press);
+}
+.dropdown-option.is-disabled,
+.dropdown-option.is-disabled:hover {
+  background: none;
+  color: var(--faint);
+  cursor: default;
+}
+.dropdown-text {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+/* ------------------------------------------------------------------------------ the switch */
+.switch-track {
+  display: flex;
+  align-items: center;
+  flex: none;
+  width: 28px;
+  height: 16px;
+  margin-left: auto;
+  padding: 2px;
+  border-radius: 8px;
+  background: var(--fill-press);
+  transition: background-color 0.15s ease;
+}
+.switch-knob {
+  width: 12px;
+  height: 12px;
+  border-radius: 6px;
+  background: #8a8a8a;
+  transition: transform 0.15s ease, background-color 0.15s ease;
+}
+.switch:hover .switch-knob {
+  background: #b5b5b5;
+}
+.switch.is-on .switch-track {
+  background: var(--light);
+}
+.switch.is-on .switch-knob {
+  transform: translateX(12px);
+  background: var(--on-light);
+}
+
+/* -------------------------------------------------------------------------- the library (left) */
+.list-head {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  flex: none;
+  padding: 14px 10px 8px;
+}
+.list-title {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 0 4px;
+  font-size: 10px;
+  letter-spacing: 0.08em;
+}
+.list-label {
+  color: var(--text);
+}
+.list-count {
+  flex: none;
+  color: var(--dim);
+}
+.search {
+  cursor: text;
+  user-select: text;
+  -webkit-user-select: text;
+}
+/* a text field being typed in turns dark (as the slider's number field is), not the focus grey */
+.search:focus {
+  background: var(--ground);
+}
+.search::placeholder {
+  color: var(--faint);
+  opacity: 1;
+}
+.search:focus::placeholder {
+  color: var(--dim);
+}
+.search::-webkit-search-decoration,
+.search::-webkit-search-cancel-button,
+.search::-webkit-search-results-button,
+.search::-webkit-search-results-decoration {
+  display: none;
+  -webkit-appearance: none;
+  appearance: none;
+}
+.list {
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow-y: auto;
+  padding: 0 10px 16px;
+}
+.group {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  margin-top: 15px;
+}
+.group:first-child {
+  margin-top: 4px;
+}
+.group-title {
+  display: flex;
+  gap: 8px;
+  min-width: 0;
+  padding: 0 8px 4px;
+  font-size: 10px;
+  line-height: 16px;
+  letter-spacing: 0.08em;
+  color: var(--faint);
+}
+.group-letter {
+  flex: none;
+  color: var(--dim);
+}
+.group-name {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+/* a row: the container (dragged, filled) holds its main part (a button) and the "+" beside it */
+.row {
+  display: flex;
+  align-items: center;
+  flex: none;
+  min-width: 0;
+  height: 30px;
+  padding-right: 4px;
+  border-radius: var(--r-small);
+  color: var(--text);
+  cursor: pointer;
+  user-select: none;
+  -webkit-user-select: none;
+  transition: background-color var(--ease), color var(--ease);
+}
+.row:hover {
+  background: var(--fill);
+}
+.row:active {
+  background: var(--fill-hover);
+}
+.row.is-applied {
+  background: var(--fill-on);
+}
+.row.is-applied:hover {
+  background: var(--fill-on-hover);
+}
+.row.is-selected {
+  background: var(--fill-strong);
+}
+.row.is-selected:hover {
+  background: var(--fill-strong-hover);
+}
+.row.is-applied:active,
+.row.is-selected:active {
+  background: var(--fill-press);
+}
+/* keyboard focus on its main part: the whole row (where :has is known), and the main part itself everywhere */
+.row:has(> .row-main:focus-visible) {
+  background: var(--fill-focus);
+}
+.row-main {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex: 1 1 auto;
+  min-width: 0;
+  height: 100%;
+  padding: 0 8px;
+  border-radius: var(--r-small);
+  cursor: pointer;
+  transition: background-color var(--ease);
+}
+.row-main:focus-visible {
+  background: var(--fill-focus);
+}
+.row-id {
+  flex: none;
+  width: 3.5ch;
+  font-size: 10px;
+  color: var(--dim);
+}
+.row.is-selected .row-id,
+.row-main:focus-visible .row-id {
+  color: var(--text);
+}
+.row-name {
+  flex: 1 1 auto;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.row-add {
+  display: none;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+  width: 22px;
+  height: 22px;
+  border-radius: 6px;
+  color: var(--dim);
+  cursor: pointer;
+  transition: background-color var(--ease), color var(--ease);
+}
+.row:hover .row-add,
+.row-main:focus-visible + .row-add,
+.row-add:focus-visible {
+  display: flex;
+}
+.row-main:focus-visible + .row-add {
+  color: var(--text);
+}
+.row-add:hover {
+  background: var(--light);
+  color: var(--on-light);
+}
+.row-add:active {
+  background: var(--light-press);
+  color: var(--on-light);
+}
+.row-add:focus-visible {
+  background: var(--fill-focus);
+  color: var(--text);
+}
+.list-none {
+  padding: 16px 8px;
+  font-size: 13px;
+  color: var(--dim);
+}
+
+/* ------------------------------------------------------------------------------ the picture */
+/*
+ * The cell: the whole centre, on the bare ground. The frame in it has the picture's shape (--aspect,
+ * from the side that draws it) and is centred both ways: in fill as small as covers the cell (what
+ * overflows is cut by the cell), in fit as large as fits in it. The sides' views fill the frame.
+ */
+.stage {
+  position: relative;
+  flex: 1 1 auto;
+  min-width: 0;
+  min-height: 0;
+  overflow: hidden;
+  border-radius: var(--r-panel);
+  container-type: size;
+}
+.stage-frame {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  aspect-ratio: var(--aspect, 1.7778);
+  overflow: hidden;
+  background: #000;
+  transform: translate(-50%, -50%);
+}
+.stage.is-fill .stage-frame {
+  width: max(100cqw, calc(100cqh * var(--aspect, 1.7778)));
+}
+.stage.is-fit .stage-frame {
+  width: min(100cqw, calc(100cqh * var(--aspect, 1.7778)));
+  border-radius: var(--r-panel);
+}
+/*
+ * Fit and fill, changing: the frame takes its new size at once (the views are not made again: the
+ * engine draws at the quality's size whatever the frame's, the reel's Player scales its picture to
+ * the frame) and is drawn scaled from the size it had to its own, from its middle, over 350 ms
+ * (stage.tsx adds .is-changing for that change only: never on a resize, a file being made or the
+ * first paint; a resize under way ends it). Its corners stay rounded while it changes.
+ */
+.stage-frame.is-changing {
+  border-radius: var(--r-panel);
+  transition: transform 0.35s cubic-bezier(0.65, 0, 0.35, 1);
+  will-change: transform;
+}
+.stage.is-over .stage-frame {
+  background: #151515;
+}
+.stage-picture,
+.stage-export {
+  position: absolute;
+  inset: 0;
+}
+/* each side's view fills the frame (the reel side's keeps its own position, relative, which fills it too) and fits what it draws inside it, uncropped */
+.stage-picture > * {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+.engine-host canvas,
+.engine-canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+.untreated {
+  display: block;
+  object-fit: contain;
+  background: #000;
+}
+/* on the cell, not the frame: Play/Pause at the bottom left, what a view says above it, the frame rate and fit/fill at the bottom right */
+.stage-button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+  width: 36px;
+  height: 36px;
+  border-radius: var(--r-small);
+  background: var(--fill);
+  color: var(--text);
+  cursor: pointer;
+  transition: background-color var(--ease), transform var(--motion);
+}
+.stage-button:hover {
+  background: var(--fill-hover);
+}
+.stage-button:active {
+  background: var(--fill-press);
+}
+.stage-button:focus-visible {
+  background: var(--fill-focus);
+}
+/*
+ * The two buttons answer: under the pointer the icon moves a little (the play triangle forward, the
+ * bars a touch shorter, the fit/fill arrows a pixel and a half the way they point: apart in fit,
+ * together in fill); pressed, the button dips to 0.92 and springs back; a change turns one drawing
+ * into the next (Play and Pause turn a quarter round through each other, the arrows turn half round
+ * about their middles). --motion: 200 ms, easing out; transforms and opacity only. The hover moves
+ * only where a pointer hovers (a finger's tap would leave them moved).
+ */
+.stage-button:active {
+  transform: scale(0.92);
+}
+.play-glyph,
+.fit-arrow {
+  transform-box: fill-box;
+  transform-origin: center;
+  transition: transform var(--motion), opacity var(--motion);
+}
+[data-play="playing"] .play-triangle {
+  opacity: 0;
+  transform: rotate(90deg) scale(0.5);
+}
+[data-play="paused"] .play-bars {
+  opacity: 0;
+  transform: rotate(-90deg) scale(0.5);
+}
+/* each arrow moved along its corner's direction (--dx, --dy, stage.tsx) by --nudge, and turned by --turn */
+.fit-arrow {
+  transform: translate(calc(var(--dx) * var(--nudge)), calc(var(--dy) * var(--nudge))) rotate(var(--turn));
+}
+[data-fit] {
+  --nudge: 0px;
+  --turn: 0deg;
+}
+/* in fill the arrows point in: press to fit */
+[data-fit="fill"] {
+  --turn: 180deg;
+}
+@media (hover: hover) {
+  [data-play="paused"]:hover .play-triangle {
+    transform: translateX(1.5px);
+  }
+  [data-play="playing"]:hover .play-bars {
+    transform: scaleY(0.86);
+  }
+  [data-fit="fit"]:hover {
+    --nudge: 1.5px;
+  }
+  [data-fit="fill"]:hover {
+    --nudge: -1.5px;
+  }
+}
+.stage-play {
+  position: absolute;
+  left: 10px;
+  bottom: 10px;
+  z-index: 6;
+}
+.stage-corner {
+  position: absolute;
+  right: 10px;
+  bottom: 10px;
+  z-index: 6;
+  display: flex;
+  align-items: center;
+  gap: var(--gap);
+  max-width: calc(100% - 66px);
+}
+.stage-status {
+  min-width: 0;
+  overflow: hidden;
+  padding: 3px 9px;
+  border-radius: 999px;
+  background: rgba(18, 18, 18, 0.82);
+  color: var(--dim);
+  font-size: 10px;
+  line-height: 16px;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+.stage-error,
+.stage-notice {
+  position: absolute;
+  left: 10px;
+  bottom: 56px;
+  z-index: 6;
+  max-width: min(60%, calc(100% - 20px));
+  border-radius: var(--r);
+  font-size: 13px;
+  line-height: 1.45;
+}
+.stage-error {
+  max-height: 45%;
+  overflow: auto;
+  padding: 10px 12px;
+  background: rgba(38, 9, 7, 0.92);
+  color: var(--red);
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+.stage-notice {
+  padding: 6px 12px;
+  background: rgba(18, 18, 18, 0.86);
+  color: rgba(239, 239, 239, 0.88);
+  pointer-events: none;
+}
+.stage-drop {
+  position: absolute;
+  inset: 0;
+  z-index: 7;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(239, 239, 239, 0.12);
+  pointer-events: none;
+}
+.stage-chip {
+  padding: 3px 9px;
+  border-radius: 999px;
+  background: var(--light);
+  color: var(--on-light);
+  font-size: 10px;
+  line-height: 16px;
+  white-space: nowrap;
+}
+/*
+ * The loader (stage.tsx, Loader): a thin ring in the middle of the picture while the footage loads,
+ * 44 px across (36 on a phone), its stroke 2 px; the track a dim grey, the arc the text's colour from
+ * the top clockwise, round at its ends. Under it a soft dark disc that fades to nothing (no edge), so
+ * that it reads on a bright picture. Above the picture, under the chips and buttons (z-index 5 to
+ * their 6); it takes no pointer. It shows once a load has lasted 150 ms, fading in, and fades out when
+ * the load ends, 150 ms each. While the share is not known a quarter of the ring turns, once a second.
+ */
+.stage-loader {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  z-index: 5;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 76px;
+  height: 76px;
+  background: radial-gradient(closest-side, rgba(10, 10, 10, 0.5), rgba(10, 10, 10, 0.5) 55%, rgba(10, 10, 10, 0));
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+  opacity: 1;
+  transition: opacity 0.15s ease;
+  animation: stage-loader-in 0.15s ease;
+}
+.stage-loader.is-leaving {
+  opacity: 0;
+}
+@keyframes stage-loader-in {
+  from {
+    opacity: 0;
+  }
+}
+.loader-ring {
+  display: block;
+  width: 44px;
+  height: 44px;
+  overflow: visible;
+  transform: rotate(-90deg);
+}
+.loader-track,
+.loader-arc {
+  fill: none;
+  stroke-width: 2;
+}
+.loader-track {
+  stroke: var(--fill-strong);
+}
+.loader-arc {
+  stroke: var(--text);
+  stroke-linecap: round;
+  transition: stroke-dasharray 0.2s linear;
+}
+.stage-loader.is-unknown .loader-ring {
+  animation: loader-turn 1s linear infinite;
+}
+@keyframes loader-turn {
+  from {
+    transform: rotate(-90deg);
+  }
+  to {
+    transform: rotate(270deg);
+  }
+}
+/* with reduced motion (below): the quarter stands at the top, its light breathing */
+@keyframes loader-breathe {
+  from {
+    opacity: 1;
+  }
+  to {
+    opacity: 0.35;
+  }
+}
+/* while a file is made: the progress in the cell */
+.stage-export {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  background: var(--panel);
+}
+.stage-export .export-run {
+  max-width: 440px;
+}
+.stage-export .progress {
+  height: 12px;
+  border-radius: 6px;
+}
+
+/* -------------------------------------------------------------------------- the layers (left, top) */
+.panel-layers {
+  flex: 0 1 auto;
+  max-height: 40%;
+  transition: background-color var(--ease);
+}
+.panel-layers.is-armed {
+  background: #171717;
+}
+.panel-layers.is-over {
+  background: #222222;
+}
+/* a drop that would be refused: the panel does not light up (the line at its foot says why) */
+.panel-layers.is-refusing {
+  background: #171717;
+}
+.panel-layers:focus-visible {
+  background: var(--fill-focus);
+}
+.layers-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex: none;
+  padding: 10px 10px 8px 14px;
+}
+.layers-head .list-title {
+  justify-content: flex-start;
+  padding: 0;
+}
+.layers-actions {
+  display: flex;
+  gap: var(--gap);
+  flex: none;
+}
+.text-button:disabled,
+.text-button:disabled:hover {
+  background: transparent;
+  color: var(--faint);
+  cursor: default;
+}
+.layers-rows {
+  display: flex;
+  flex-direction: column;
+  gap: var(--gap);
+  flex: 0 1 auto;
+  min-height: 0;
+  overflow-y: auto;
+  padding: 0 10px 10px;
+}
+/* a layer: the container (dragged, filled) holds its main part (a button) and the "×" beside it */
+.layer {
+  position: relative;
+  display: flex;
+  align-items: center;
+  flex: none;
+  min-width: 0;
+  height: 30px;
+  padding-right: 5px;
+  border-radius: var(--r-small);
+  background: var(--fill);
+  color: var(--text);
+  white-space: nowrap;
+  cursor: pointer;
+  user-select: none;
+  -webkit-user-select: none;
+  transition: background-color var(--ease), color var(--ease), opacity var(--ease);
+}
+.layer:hover {
+  background: var(--fill-hover);
+}
+.layer:active {
+  background: var(--fill-press);
+}
+.layer.is-selected {
+  background: var(--light);
+  color: var(--on-light);
+}
+.layer.is-selected:hover {
+  background: var(--light-hover);
+}
+.layer.is-selected:active {
+  background: var(--light-press);
+}
+/* keyboard focus on its main part: the whole row (where :has is known), and the main part itself everywhere */
+.layer:has(> .layer-main:focus-visible) {
+  background: var(--fill-focus);
+}
+.layer.is-selected:has(> .layer-main:focus-visible) {
+  background: var(--light-focus);
+}
+.layer.is-idle {
+  opacity: 0.45;
+}
+.layer.is-moving {
+  opacity: 0.3;
+}
+.layer-main {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex: 1 1 auto;
+  min-width: 0;
+  height: 100%;
+  padding: 0 8px;
+  border-radius: var(--r-small);
+  cursor: pointer;
+  transition: background-color var(--ease);
+}
+.layer-main:focus-visible {
+  background: var(--fill-focus);
+}
+.layer.is-selected .layer-main:focus-visible {
+  background: var(--light-focus);
+}
+.layer-id {
+  flex: none;
+  width: 3.5ch;
+  font-size: 10px;
+  color: var(--dim);
+}
+.layer.is-selected .layer-id {
+  color: #5c5c5c;
+}
+.layer-main:focus-visible .layer-id {
+  color: var(--text);
+}
+.layer.is-selected .layer-main:focus-visible .layer-id {
+  color: #2a2a2a;
+}
+.layer-name {
+  flex: 1 1 auto;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.layer-remove {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+  width: 20px;
+  height: 20px;
+  border-radius: 6px;
+  color: inherit;
+  opacity: 0;
+  cursor: pointer;
+  transition: opacity var(--ease), background-color var(--ease);
+}
+.layer:hover .layer-remove,
+.layer-main:focus-visible + .layer-remove,
+.layer-remove:focus-visible {
+  opacity: 0.75;
+}
+.layer-remove:hover {
+  opacity: 1;
+  background: rgba(255, 255, 255, 0.14);
+}
+.layer-remove:active {
+  background: rgba(255, 255, 255, 0.22);
+}
+.layer.is-selected .layer-remove:hover {
+  background: rgba(0, 0, 0, 0.1);
+}
+.layer.is-selected .layer-remove:active {
+  background: rgba(0, 0, 0, 0.18);
+}
+/*
+ * Where a drop lands: a filled bar drawn by the row it lands before (or after the last one), in the
+ * 5 px gap above or below it, so it takes no room and the rows never move under the pointer; with
+ * no rows, at the top of the slot.
+ */
+.has-marker-before::before,
+.has-marker-after::after {
+  content: "";
+  position: absolute;
+  left: 4px;
+  right: 4px;
+  height: 4px;
+  border-radius: 2px;
+  background: var(--text);
+  pointer-events: none;
+}
+.has-marker-before::before {
+  top: -4.5px;
+}
+.has-marker-after::after {
+  bottom: -4.5px;
+}
+.stack-hint.has-marker-before::before {
+  top: 0;
+}
+/* the slot under the rows, always there: where more filters are dropped */
+.stack-hint {
+  position: relative;
+  display: block;
+  flex: none;
+  min-height: 30px;
+  padding: 6px 8px;
+  border-radius: var(--r-small);
+  background: #161616;
+  line-height: 18px;
+  color: var(--faint);
+  transition: background-color var(--ease), color var(--ease);
+}
+.panel-layers.is-over .stack-hint {
+  background: var(--fill-hover);
+  color: var(--dim);
+}
+.panel-layers:focus-visible .stack-hint {
+  color: var(--text);
+}
+.stack-message {
+  flex: none;
+  padding: 0 14px 10px;
+  font-size: 12.5px;
+  line-height: 18px;
+  color: var(--dim);
+}
+.stack-message:empty {
+  padding: 0;
+}
+/* the few words before the sentence, in the mono face's capitals */
+.message-head {
+  font-family: var(--font);
+  font-size: 10px;
+  letter-spacing: var(--track);
+  text-transform: uppercase;
+  color: var(--text);
+}
+
+/* ------------------------------------------------------------------ the footage, from thumbnails */
+.footage {
+  display: flex;
+  flex-direction: column;
+  gap: var(--gap);
+  flex: none;
+  min-width: 0;
+}
+.footage-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  min-width: 0;
+  min-height: 24px;
+  padding: 0 0 0 4px;
+}
+.footage-label {
+  flex: none;
+  font-size: 10px;
+  letter-spacing: 0.08em;
+  color: var(--text);
+}
+/* the fold: a quiet button, words and a chevron */
+.footage-fold {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  height: 24px;
+  padding: 0 8px;
+  border-radius: 6px;
+  color: var(--dim);
+  font-size: 10px;
+  cursor: pointer;
+  transition: background-color var(--ease), color var(--ease);
+}
+.footage-fold:hover {
+  background: var(--fill);
+  color: var(--text);
+}
+.footage-fold:active {
+  background: var(--fill-hover);
+}
+.footage-fold:focus-visible {
+  background: var(--fill-focus);
+  color: var(--text);
+}
+.footage-fold.is-open .chevron {
+  transform: rotate(180deg);
+}
+.footage-why {
+  padding: 0 4px;
+  font-size: 12px;
+  line-height: 1.4;
+  color: var(--dim);
+}
+/* four across */
+.footage-tiles {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 4px;
+}
+/* a tile: the picture in a frame of 3 px, filled only when it is hovered, pressed, focused or chosen */
+.footage-tile {
+  display: block;
+  width: 100%;
+  min-width: 0;
+  padding: 3px;
+  border-radius: var(--r-small);
+  background: transparent;
+  cursor: pointer;
+  transition: background-color var(--ease), opacity var(--ease);
+}
+.footage-tile:hover {
+  background: var(--fill-hover);
+}
+.footage-tile:active {
+  background: var(--fill-press);
+}
+.footage-tile.is-current {
+  background: var(--light);
+}
+.footage-tile.is-current:hover {
+  background: var(--light-hover);
+}
+.footage-tile.is-current:active {
+  background: var(--light-press);
+}
+.footage-tile:focus-visible {
+  background: var(--fill-focus);
+}
+.footage-tile.is-current:focus-visible {
+  background: var(--light-focus);
+}
+/* what the applied filters cannot use: dimmed, in its place */
+.footage-tile.is-disabled,
+.footage-tile.is-disabled:hover,
+.footage-tile.is-disabled:active {
+  background: transparent;
+  opacity: 0.25;
+  cursor: not-allowed;
+}
+.footage-tile.is-hidden,
+.footage-cell.is-hidden {
+  display: none;
+}
+/* until its picture has come (or if it cannot), the tile is this plain filled block */
+.footage-picture {
+  position: relative;
+  display: block;
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+  border-radius: 5px;
+  background: var(--fill);
+}
+/* the others a little dimmed; hover, focus and the chosen one at full light */
+.footage-img {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0;
+  filter: brightness(0.7);
+  transition: opacity 0.2s ease, filter var(--ease);
+}
+.footage-tile.has-picture .footage-img {
+  opacity: 1;
+}
+.footage-tile:hover .footage-img,
+.footage-tile:focus-visible .footage-img,
+.footage-tile.is-current .footage-img {
+  filter: none;
+}
+/* the first cell, while the visitor has no video here: Upload */
+.footage-upload {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 3px;
+  min-width: 0;
+  min-height: 40px;
+  padding: 3px;
+  border-radius: var(--r-small);
+  background: var(--fill);
+  color: var(--text);
+  font-size: 9px;
+  line-height: 1.2;
+  text-align: center;
+  cursor: pointer;
+  transition: background-color var(--ease);
+}
+.footage-upload:hover {
+  background: var(--fill-hover);
+}
+.footage-upload:active {
+  background: var(--fill-press);
+}
+.footage-upload:focus-visible {
+  background: var(--fill-focus);
+}
+.footage-upload:disabled,
+.footage-upload:disabled:hover {
+  background: var(--fill);
+  color: var(--dim);
+  cursor: default;
+}
+.footage-upload.is-reading {
+  cursor: progress;
+}
+.footage-upload-text {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+/* the visitor's tile, with its × */
+.footage-cell {
+  position: relative;
+  min-width: 0;
+}
+.footage-remove {
+  position: absolute;
+  top: 6px;
+  right: 6px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 18px;
+  height: 18px;
+  border-radius: 9px;
+  background: rgba(10, 10, 10, 0.8);
+  color: var(--text);
+  opacity: 0;
+  cursor: pointer;
+  transition: opacity var(--ease), background-color var(--ease);
+}
+.footage-cell:hover .footage-remove,
+.footage-remove:focus-visible {
+  opacity: 1;
+}
+.footage-remove:hover {
+  background: var(--light);
+  color: var(--on-light);
+}
+.footage-remove:focus-visible {
+  background: var(--fill-focus);
+}
+.footage-note {
+  padding: 2px 4px 0;
+  font-size: 11.5px;
+  line-height: 1.4;
+  color: var(--dim);
+}
+
+/* --------------------------------------------------------------------- the settings (right) */
+.settings {
+  display: flex;
+  flex-direction: column;
+  gap: var(--gap);
+  min-width: 0;
+}
+/*
+ * The head, two rows a spacing step apart: the id and the name on one line, never wrapped (by the
+ * face's own widths every name fits beside its id at the narrowest column, laptop and phone, but
+ * the longest, C08's, 245 px, in the 240 px a laptop's column of 276 px leaves when a scrollbar of
+ * 8 px takes its edge: there it ends in an ellipsis, the whole name in its title); under it the arrows at
+ * the left and Remove at the right, as tall as they are (28 px, 40 under a finger), the row's edges
+ * on the controls' edges and the name in line with their words, as in the rest of the panel.
+ */
+.settings-head {
+  display: flex;
+  flex-direction: column;
+  gap: var(--gap);
+  min-width: 0;
+  padding: 0 0 5px;
+}
+.settings-title {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  min-width: 0;
+  padding: 0 4px;
+  font-size: 12px;
+  line-height: 1.4;
+  white-space: nowrap;
+  color: var(--text);
+}
+.settings-id {
+  flex: none;
+  font-size: 10px;
+  color: var(--dim);
+}
+.settings-name {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.settings-actions {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  min-width: 0;
+}
+.settings-remove {
+  margin-left: auto;
+}
+.icon-button,
+.text-button,
+.export-close {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+  height: 28px;
+  border-radius: var(--r-small);
+  background: var(--fill);
+  color: var(--dim);
+  cursor: pointer;
+  transition: background-color var(--ease), color var(--ease);
+}
+.icon-button,
+.export-close {
+  width: 28px;
+}
+.text-button {
+  padding: 0 10px;
+  font-size: 10px;
+}
+.icon-button:hover,
+.text-button:hover,
+.export-close:hover {
+  background: var(--fill-hover);
+  color: var(--text);
+}
+.icon-button:active,
+.text-button:active,
+.export-close:active {
+  background: var(--fill-press);
+}
+.icon-button:focus-visible,
+.text-button:focus-visible,
+.export-close:focus-visible {
+  background: var(--fill-focus);
+  color: var(--text);
+}
+.icon-button:disabled,
+.icon-button:disabled:hover,
+.export-close:disabled,
+.export-close:disabled:hover {
+  background: transparent;
+  color: #3d3d3d;
+  cursor: default;
+}
+.settings-none {
+  padding: 4px;
+  font-size: 10px;
+  color: var(--faint);
+}
+.settings-empty .settings-title {
+  display: block;
+  padding: 0 4px;
+  font-size: 11px;
+}
+.about {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 10px 4px 0;
+}
+.settings-empty .about-text {
+  padding: 0 4px;
+}
+.about-text {
+  font-size: 12.5px;
+  line-height: 1.5;
+  color: #b5b5b5;
+}
+.about-note {
+  padding: 8px 10px;
+  border-radius: var(--r);
+  background: var(--fill);
+  font-size: 12px;
+  line-height: 1.5;
+  color: var(--dim);
+}
+
+/* ------------------------------------------------------------------------------ the export */
+.export {
+  display: flex;
+  flex-direction: column;
+  gap: var(--gap);
+  min-width: 0;
+}
+.export-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  min-height: 28px;
+  padding: 0 0 5px 4px;
+}
+.export-title {
+  font-size: 12px;
+  color: var(--text);
+}
+.export-limit {
+  padding: 0 4px;
+  font-size: 10px;
+  color: var(--dim);
+}
+.export-layers {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  padding: 9px var(--pad);
+  border-radius: var(--r);
+  background: var(--fill);
+}
+.export-layers-label {
+  color: var(--dim);
+}
+.export-layers-list {
+  overflow-wrap: anywhere;
+}
+.export-text {
+  padding: 2px 4px;
+  font-size: 12px;
+  line-height: 1.45;
+  color: var(--dim);
+}
+.export-why,
+.export-error {
+  color: var(--red);
+}
+.export-credit {
+  margin-top: 10px;
+  font-size: 11px;
+  color: var(--faint);
+}
+/* a link in running text: lighter than the words round it, full light under the pointer (no underline: no lines) */
+.export-link {
+  color: var(--dim);
+  border-radius: 3px;
+  transition: color var(--ease), background-color var(--ease);
+}
+.export-link:hover {
+  color: var(--text);
+}
+.export-link:focus-visible {
+  background: var(--fill-focus);
+  color: var(--text);
+}
+.export-file {
+  padding: 4px 4px 0;
+  font-size: 13px;
+  line-height: 1.4;
+  color: var(--text);
+  overflow-wrap: anywhere;
+}
+.export-facts {
+  padding: 0 4px 5px;
+  font-size: 10px;
+  color: var(--dim);
+}
+.export-run {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  width: 100%;
+  min-width: 0;
+}
+.export-run-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 10px;
+  min-width: 0;
+}
+.export-run-words {
+  min-width: 0;
+}
+.export-run-left {
+  flex: none;
+  color: var(--dim);
+}
+
+/* ------------------------------------------------------------- a file held over the page */
+.upload-input {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  opacity: 0;
+  pointer-events: none;
+}
+.drop-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  background: rgba(10, 10, 10, 0.86);
+  pointer-events: none;
+}
+.drop-box {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  max-width: 420px;
+  padding: 32px 40px;
+  border-radius: var(--r-panel);
+  background: var(--fill);
+  text-align: center;
+}
+.drop-title {
+  font-size: 13px;
+  letter-spacing: 0.08em;
+}
+.drop-text {
+  font-size: 12.5px;
+  line-height: 1.45;
+  color: var(--dim);
+}
+
+/* the phone's tabs (main.tsx renders them on a phone only) */
+.tabs {
+  display: flex;
+  gap: 2px;
+  flex: none;
+  padding: 3px;
+  border-radius: 999px;
+  background: var(--panel);
+}
+.tab {
+  flex: 1 1 0;
+  height: 38px;
+  border-radius: 999px;
+  color: var(--dim);
+  cursor: pointer;
+  transition: background-color var(--ease), color var(--ease);
+}
+.tab:hover {
+  background: var(--fill);
+  color: var(--text);
+}
+.tab:active {
+  background: var(--fill-hover);
+}
+.tab:focus-visible {
+  background: var(--fill-focus);
+  color: var(--text);
+}
+.tab.is-on {
+  background: var(--light);
+  color: var(--on-light);
+}
+.tab.is-on:focus-visible {
+  background: var(--light-focus);
+}
+
+/* --------------------------------------------------------- laptops: narrower panels, same regions */
+@media (max-width: 1359px) {
+  .app {
+    grid-template-columns: 232px minmax(0, 1fr) 276px;
+  }
+  .top-actions > .dropdown {
+    width: 220px;
+  }
+}
+/* ------------------------------------------ tablets: the library at the left, the picture over the right column */
+@media (max-width: 1023px) {
+  .app {
+    grid-template-columns: 232px minmax(0, 1fr);
+    grid-template-rows: var(--top) minmax(0, 1fr) minmax(0, 42%);
+    grid-template-areas:
+      "top top"
+      "list centre"
+      "list side";
+  }
+  .top-actions > .dropdown {
+    width: 190px;
+  }
+}
+/* ------------------------------------------------------ a phone: one column, the picture on top */
+@media (max-width: 680px) {
+  :root {
+    --top: 48px;
+  }
+  body {
+    overflow: auto;
+  }
+  .app {
+    display: flex;
+    flex-direction: column;
+    height: auto;
+    min-height: 100vh;
+  }
+  /* the top bar, the picture, the tabs, then what the tab shows (the layers above the library, the footage, the settings) */
+  .top {
+    order: 0;
+    position: sticky;
+    top: 0;
+    flex: none;
+    height: var(--top);
+    padding: 0 0 0 12px;
+    /* the ground's own colour: what scrolls under it does not show through */
+    background: var(--ground);
+  }
+  .centre {
+    order: 1;
+  }
+  .tabs {
+    order: 2;
+  }
+  .left {
+    order: 3;
+    flex: none;
+  }
+  .panel-side {
+    order: 4;
+  }
+  /* the credit: the foot of the page, under whatever the tab shows (at the bottom of the screen when that is short) */
+  .panel-credit {
+    order: 5;
+    margin-top: auto;
+  }
+  .wordmark {
+    font-size: 11px;
+  }
+  .top-actions > .bar {
+    height: 36px;
+    padding: 0 12px;
+  }
+  /* the picture stays in view while the rest scrolls under it; in its own shape (fit, no fit/fill button) */
+  .centre {
+    position: sticky;
+    top: calc(var(--top) + var(--gap));
+    z-index: 20;
+    flex: none;
+    overflow: visible;
+    padding-bottom: var(--gap);
+    background: var(--ground);
+  }
+  .stage {
+    flex: none;
+    height: min(38svh, calc((100vw - 10px) / var(--aspect, 1.7778)));
+    min-height: 150px;
+  }
+  .panel,
+  .panel-side {
+    flex: none;
+    overflow: visible;
+  }
+  .panel-layers {
+    max-height: none;
+  }
+  .list,
+  .layers-rows {
+    overflow: visible;
+  }
+  .stack-message {
+    min-height: 0;
+  }
+  /* the loader smaller, its stroke still 2 px (2 x 44 / 36 of its drawing) */
+  .stage-loader {
+    width: 64px;
+    height: 64px;
+  }
+  .loader-ring {
+    width: 36px;
+    height: 36px;
+  }
+  .loader-track,
+  .loader-arc {
+    stroke-width: 2.44;
+  }
+}
+/* a phone narrower than 340 px: the mark goes, the name stays */
+@media (max-width: 339px) {
+  .cassette {
+    display: none;
+  }
+}
+/* the tabs show one part at a time (a phone, told by main.tsx) */
+.is-phone[data-tab="footage"] .left,
+.is-phone[data-tab="settings"] .left,
+.is-phone.is-exporting .left,
+.is-phone[data-tab="filters"]:not(.is-exporting) .panel-side,
+.is-phone[data-tab="footage"] .side-settings,
+.is-phone[data-tab="settings"] .side-footage {
+  display: none;
+}
+/* a finger: everything that is pressed is at least 44 px, and the "+" of every row always shown */
+@media (hover: none) and (pointer: coarse) {
+  :root {
+    --h: 44px;
+  }
+  .row {
+    height: 44px;
+  }
+  .row-add {
+    display: flex;
+    width: 36px;
+    height: 36px;
+  }
+  .layer {
+    height: 44px;
+  }
+  .layer-remove {
+    width: 32px;
+    height: 32px;
+    border-radius: 8px;
+    opacity: 0.75;
+  }
+  .stack-hint {
+    min-height: 44px;
+    padding: 13px 8px;
+  }
+  .stage-button {
+    width: 44px;
+    height: 44px;
+  }
+  .stage-error,
+  .stage-notice {
+    bottom: 64px;
+  }
+  .footage-remove {
+    width: 26px;
+    height: 26px;
+    border-radius: 13px;
+    opacity: 1;
+  }
+  .icon-button,
+  .text-button,
+  .export-close,
+  .credit-link {
+    height: 40px;
+  }
+  .icon-button,
+  .export-close {
+    width: 40px;
+  }
+  .footage-fold {
+    height: 36px;
+  }
+  .tab {
+    height: 44px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    transition: none !important;
+  }
+  /* the mark stands still, three-quarters on */
+  .cassette-body {
+    animation: none;
+    transform: rotateX(-24deg) rotateY(-35deg);
+  }
+  /* the picture's buttons do not move: no dip, no nudge (a change of state is at once, above) */
+  .stage-button:active {
+    transform: none;
+  }
+  [data-fit]:hover {
+    --nudge: 0px;
+  }
+  [data-play]:hover .play-glyph {
+    transform: none;
+  }
+  /* the loader does not turn: a share it does not know stands at the top and breathes */
+  .stage-loader.is-unknown .loader-ring {
+    animation: loader-breathe 1.6s ease-in-out infinite alternate;
+  }
+}

@@ -1,0 +1,28 @@
+# VHS Productions
+
+> 69 analogue video filters for the browser (VHS tape, picture tubes, video-synth instruments, lens and film faults, tape and glitch transitions) and the editor that shows them, live at https://www.vhs.productions. 49 are GLSL shaders run by one WebGL 2 engine; 20 are React components made of SVG and CSS filters, played with Remotion. MIT licence. By Dmitry Kurash, https://x.com/dmitrykurash.
+
+A look is written as an address: `#A13+E03?A13.track=0.6` (filter ids in the order applied, then the settings that differ from their defaults). Open it on the hosted site or on a local copy (`npm install && npm start`, then http://127.0.0.1:5174).
+
+## Start here
+
+- [AGENTS.md](AGENTS.md): the manual for coding agents. Map of the code, how to find a look, how to put filters on a user's video, how a filter is defined, the checks.
+- [docs/filters.json](docs/filters.json): every filter as data: id, name, kind, what it models, each setting with its range and default, where it is in the code.
+- [docs/filters.md](docs/filters.md): the same to read, with the rules of a stack and the address grammar.
+- [README.md](README.md): what the project is and how to run it.
+
+## Code
+
+- [engine/machina/gl/engine.ts](engine/machina/gl/engine.ts): the WebGL 2 engine, every pass in order.
+- [engine/crt/gl/shaders.ts](engine/crt/gl/shaders.ts): GLSL for the signal, the tape and the tube.
+- [engine/machina/gl/shaders.ts](engine/machina/gl/shaders.ts): GLSL for the video instruments, screens in rooms, transitions, bloom.
+- [app/src/engine/effects.ts](app/src/engine/effects.ts): the 49 shader filters and what each sets on the engine.
+- [app/src/engine/plan.ts](app/src/engine/plan.ts): frame number in, every uniform out. Pure.
+- [app/src/reel/meta.ts](app/src/reel/meta.ts) and [app/src/reel/draw.tsx](app/src/reel/draw.tsx): the 20 browser filters.
+- [app/src/types.ts](app/src/types.ts): the contract between the editor's interface and the two kinds of filter.
+- [app/src/stack.ts](app/src/stack.ts): rules of a stack, reading and writing addresses. Pure.
+
+## Other
+
+- [CREDITS.md](CREDITS.md): third-party work and licences (Remotion has its own licence), and what is not in the repository (fonts, the original films).
+- [LICENSE](LICENSE): MIT.

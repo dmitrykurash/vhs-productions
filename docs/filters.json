@@ -1,0 +1,3172 @@
+{
+  "count": 69,
+  "shader": 49,
+  "browser": 20,
+  "address": "#<id>+<id>?<id>.<setting>=<value>&footage=<footage id>",
+  "firstScreen": {
+    "ids": [
+      "A08",
+      "A13",
+      "E03",
+      "D04",
+      "C08"
+    ],
+    "selected": "D04",
+    "footage": "m-eye",
+    "params": {
+      "E03": {
+        "closer": 0
+      }
+    }
+  },
+  "qualities": [
+    {
+      "id": "fast",
+      "name": "Fast",
+      "width": 640,
+      "height": 360
+    },
+    {
+      "id": "light",
+      "name": "Light",
+      "width": 960,
+      "height": 540
+    },
+    {
+      "id": "standard",
+      "name": "Standard",
+      "width": 1280,
+      "height": 720
+    },
+    {
+      "id": "sharp",
+      "name": "Sharp",
+      "width": 1920,
+      "height": 1080
+    }
+  ],
+  "sampleFootage": [
+    {
+      "id": "look",
+      "what": "He looks back over his shoulder, then turns away",
+      "kind": "video",
+      "file": "public/reel/clips/look.mp4",
+      "from": 0,
+      "to": 4.375,
+      "fps": 24
+    },
+    {
+      "id": "chin",
+      "what": "The skull from under the chin",
+      "kind": "video",
+      "file": "public/reel/clips/look.mp4",
+      "from": 4.375,
+      "to": 6.125,
+      "fps": 24
+    },
+    {
+      "id": "far",
+      "what": "Two tiny figures on a line of fire",
+      "kind": "video",
+      "file": "public/reel/clips/look.mp4",
+      "from": 6.125,
+      "to": 8.875,
+      "fps": 24
+    },
+    {
+      "id": "boot",
+      "what": "A boot comes down on the peg",
+      "kind": "video",
+      "file": "public/reel/clips/look.mp4",
+      "from": 8.875,
+      "to": 10.04,
+      "fps": 24
+    },
+    {
+      "id": "profile",
+      "what": "Black silhouette tracking past the burning field",
+      "kind": "video",
+      "file": "public/reel/clips/road.mp4",
+      "from": 0,
+      "to": 2.208,
+      "fps": 24
+    },
+    {
+      "id": "front",
+      "what": "The front wheel a hand above the road",
+      "kind": "video",
+      "file": "public/reel/clips/road.mp4",
+      "from": 2.208,
+      "to": 4.625,
+      "fps": 24
+    },
+    {
+      "id": "chase",
+      "what": "From behind, leaning into the bend",
+      "kind": "video",
+      "file": "public/reel/clips/road.mp4",
+      "from": 4.625,
+      "to": 7.167,
+      "fps": 24
+    },
+    {
+      "id": "headon",
+      "what": "The headlight comes at the lens and whites it out",
+      "kind": "video",
+      "file": "public/reel/clips/road.mp4",
+      "from": 7.167,
+      "to": 10.04,
+      "fps": 24
+    },
+    {
+      "id": "engine",
+      "what": "Fins and the wrapped header",
+      "kind": "video",
+      "file": "public/reel/clips/metal.mp4",
+      "from": 0,
+      "to": 2.708,
+      "fps": 24
+    },
+    {
+      "id": "chain",
+      "what": "The chain running at the rear wheel",
+      "kind": "video",
+      "file": "public/reel/clips/metal.mp4",
+      "from": 2.708,
+      "to": 5.042,
+      "fps": 24
+    },
+    {
+      "id": "throttle",
+      "what": "A gloved hand on the grip",
+      "kind": "video",
+      "file": "public/reel/clips/metal.mp4",
+      "from": 5.042,
+      "to": 7.042,
+      "fps": 24
+    },
+    {
+      "id": "lamp",
+      "what": "The headlight snaps on",
+      "kind": "video",
+      "file": "public/reel/clips/metal.mp4",
+      "from": 7.042,
+      "to": 10.04,
+      "fps": 24
+    },
+    {
+      "id": "above",
+      "what": "Straight down on the ring",
+      "kind": "video",
+      "file": "public/reel/clips/ring.mp4",
+      "from": 0,
+      "to": 2.208,
+      "fps": 24
+    },
+    {
+      "id": "dig",
+      "what": "The rear tyre digs in",
+      "kind": "video",
+      "file": "public/reel/clips/ring.mp4",
+      "from": 4.958,
+      "to": 7.5,
+      "fps": 24
+    },
+    {
+      "id": "burst",
+      "what": "Out through the wall of flame",
+      "kind": "video",
+      "file": "public/reel/clips/ring.mp4",
+      "from": 7.5,
+      "to": 10.04,
+      "fps": 24
+    },
+    {
+      "id": "face",
+      "what": "The helmet in profile, turning",
+      "kind": "video",
+      "file": "public/reel/clips/skull.mp4",
+      "from": 0,
+      "to": 2.333,
+      "fps": 24
+    },
+    {
+      "id": "socket",
+      "what": "Into the eye socket until it is black",
+      "kind": "video",
+      "file": "public/reel/clips/skull.mp4",
+      "from": 2.333,
+      "to": 5.292,
+      "fps": 24
+    },
+    {
+      "id": "visor",
+      "what": "The visor snaps shut",
+      "kind": "video",
+      "file": "public/reel/clips/skull.mp4",
+      "from": 5.292,
+      "to": 7.583,
+      "fps": 24
+    },
+    {
+      "id": "wait",
+      "what": "Head bowed over the machine",
+      "kind": "video",
+      "file": "public/reel/clips/skull.mp4",
+      "from": 7.583,
+      "to": 10.04,
+      "fps": 24
+    },
+    {
+      "id": "m-hand",
+      "what": "A hand rises and opens",
+      "kind": "frames",
+      "file": "public/machina/clips/hand/",
+      "frames": 97,
+      "fps": 24
+    },
+    {
+      "id": "m-profile",
+      "what": "A head in profile turns to the camera",
+      "kind": "frames",
+      "file": "public/machina/clips/profile/",
+      "frames": 97,
+      "fps": 24
+    },
+    {
+      "id": "m-eye",
+      "what": "One eye, very close",
+      "kind": "frames",
+      "file": "public/machina/clips/eye/",
+      "frames": 97,
+      "fps": 24
+    },
+    {
+      "id": "m-hands",
+      "what": "Two hands reach until the fingertips touch",
+      "kind": "frames",
+      "file": "public/machina/clips/hands/",
+      "frames": 97,
+      "fps": 24
+    },
+    {
+      "id": "m-figure",
+      "what": "A silhouette against a white wall",
+      "kind": "frames",
+      "file": "public/machina/clips/figure/",
+      "frames": 97,
+      "fps": 24
+    },
+    {
+      "id": "m-face",
+      "what": "A face lit from above",
+      "kind": "frames",
+      "file": "public/machina/clips/face/",
+      "frames": 97,
+      "fps": 24
+    }
+  ],
+  "groups": [
+    {
+      "letter": "A",
+      "title": "Signal and tape faults",
+      "count": 18
+    },
+    {
+      "letter": "B",
+      "title": "Footage treatments",
+      "count": 17
+    },
+    {
+      "letter": "C",
+      "title": "Lens, camera and print",
+      "count": 11
+    },
+    {
+      "letter": "D",
+      "title": "Transitions",
+      "count": 10
+    },
+    {
+      "letter": "E",
+      "title": "Tube and screens",
+      "count": 8
+    },
+    {
+      "letter": "F",
+      "title": "One-offs",
+      "count": 5
+    }
+  ],
+  "filters": [
+    {
+      "id": "A01",
+      "name": "Bandwidth smear",
+      "group": "Signal and tape faults",
+      "kind": "shader",
+      "about": "Every edge is smeared sideways along the scan line, as when a signal has too little bandwidth to go from dark to light at once.",
+      "address": "#A01",
+      "source": "engine/crt/gl/shaders.ts (SIGNAL): uSoft; engine/crt/gl/look.ts Signal.soft",
+      "usedIn": "CRT film, vector film, grid loop",
+      "sampleFootage": "chain",
+      "takesFootage": true,
+      "params": [
+        {
+          "key": "soft",
+          "label": "Smear (px)",
+          "type": "range",
+          "min": 0.35,
+          "max": 10,
+          "step": 0.05,
+          "default": 4,
+          "hint": "Length of the smear, in pixels of the 1600-wide picture fed to the tube. A clean signal has about 1, and 4 looks like a tape losing its grip."
+        }
+      ]
+    },
+    {
+      "id": "A02",
+      "name": "Colour lag",
+      "group": "Signal and tape faults",
+      "kind": "shader",
+      "about": "Colour travels on less bandwidth than brightness and falls out of step with it, so red and blue part either side of every edge, as on a weak analogue signal. On black-and-white footage it shows as red and blue fringes.",
+      "address": "#A02",
+      "source": "engine/crt/gl/shaders.ts (SIGNAL): uChroma; engine/crt/gl/look.ts Signal.chroma",
+      "usedIn": "CRT film (2.2 to 2.4 on the set and the archive), vector film (up to 13 in a tape cut)",
+      "sampleFootage": "throttle",
+      "takesFootage": true,
+      "params": [
+        {
+          "key": "chroma",
+          "label": "Lag (px)",
+          "type": "range",
+          "min": 0,
+          "max": 16,
+          "step": 0.1,
+          "default": 6,
+          "hint": "How far red and blue are shifted, each to its own side, in pixels of the 1600-wide picture fed to the tube. On a clean signal the shift stops growing at about 3 px: raise Bandwidth smear, A01, to take it further."
+        }
+      ]
+    },
+    {
+      "id": "A03",
+      "name": "Line jitter",
+      "group": "Signal and tape faults",
+      "kind": "shader",
+      "about": "Every scan line starts a little early or late, by a new amount on every line and every frame, so upright edges fray, as when the sync is unsteady.",
+      "address": "#A03",
+      "source": "engine/crt/gl/shaders.ts (SIGNAL): uJit; engine/crt/gl/look.ts Signal.jitter",
+      "usedIn": "CRT film, vector film (0.4 clean, up to 7 in faults and cuts)",
+      "sampleFootage": "engine",
+      "takesFootage": true,
+      "params": [
+        {
+          "key": "jitter",
+          "label": "Jitter (px)",
+          "type": "range",
+          "min": 0,
+          "max": 14,
+          "step": 0.1,
+          "default": 4,
+          "hint": "Spread of the line starts, in pixels of the 1600-wide picture fed to the tube. A clean signal has 0.4."
+        }
+      ]
+    },
+    {
+      "id": "A04",
+      "name": "Tear",
+      "group": "Signal and tape faults",
+      "kind": "shader",
+      "about": "Bands of lines let go and are pulled sideways, full of noise, in new places on every frame, as when a picture is switched before the sync has settled.",
+      "address": "#A04",
+      "source": "engine/crt/gl/shaders.ts (SIGNAL): uTear; engine/crt/presets.ts cutIn/cutOut",
+      "usedIn": "CRT film (cuts), vector film (tape edits and faults), grid loop",
+      "sampleFootage": "chase",
+      "takesFootage": true,
+      "params": [
+        {
+          "key": "tear",
+          "label": "Amount",
+          "type": "range",
+          "min": 0,
+          "max": 1,
+          "step": 0.01,
+          "default": 0.6,
+          "hint": "How far the bands are pulled and how much noise fills them."
+        }
+      ]
+    },
+    {
+      "id": "A05",
+      "name": "Vertical-hold roll",
+      "group": "Signal and tape faults",
+      "kind": "shader",
+      "about": "The vertical hold has let go and the picture rolls, the black bar between one picture and the next crossing the glass. Alternate lines can trail half a frame apart, as the two fields of a real frame do.",
+      "address": "#A05",
+      "source": "engine/crt/gl/shaders.ts (SIGNAL): uRoll, uRoll2; engine/crt/presets.ts rollOut/rollIn",
+      "usedIn": "CRT film (channel changes), vector film (faults)",
+      "sampleFootage": "front",
+      "takesFootage": true,
+      "params": [
+        {
+          "key": "speed",
+          "label": "Speed (rolls/s)",
+          "type": "range",
+          "min": -3,
+          "max": 3,
+          "step": 0.05,
+          "default": 0.6,
+          "hint": "Whole pictures that pass in a second. Below zero the picture rolls down."
+        },
+        {
+          "key": "fields",
+          "label": "Split fields",
+          "type": "toggle",
+          "default": true,
+          "hint": "On: every other line is half a frame further on, like the two fields of a rolling interlaced picture. Off: all the lines move together."
+        },
+        {
+          "key": "view",
+          "label": "View",
+          "type": "select",
+          "options": [
+            {
+              "value": "whole",
+              "label": "whole tube"
+            },
+            {
+              "value": "fill",
+              "label": "full frame"
+            }
+          ],
+          "default": "fill",
+          "hint": "Whole tube: the whole picture, with the rim of the glass round it. Full frame: the picture fills the frame, or keeps the framing another filter in the stack gives it."
+        }
+      ]
+    },
+    {
+      "id": "A06",
+      "name": "Hook",
+      "group": "Signal and tape faults",
+      "kind": "shader",
+      "about": "The top lines of the picture are pulled sideways and straighten within a few dozen lines, as when the line oscillator is still catching up after the blanking bar between pictures.",
+      "note": "The picture is held part-way through a roll, so that its top edge, the black bar above it and the bend can be seen. Top edge at sets where they stand.",
+      "address": "#A06",
+      "source": "engine/crt/gl/shaders.ts (SIGNAL): uHook; engine/machina/presets.ts tuneIn",
+      "usedIn": "vector film (tuneIn, faults, tape cuts), CRT film",
+      "sampleFootage": "front",
+      "takesFootage": true,
+      "params": [
+        {
+          "key": "hook",
+          "label": "Bend (widths)",
+          "type": "range",
+          "min": -0.3,
+          "max": 0.3,
+          "step": 0.005,
+          "default": 0.08,
+          "hint": "How far the top line is pulled, as a share of the picture's width. Below zero it bends the other way."
+        },
+        {
+          "key": "at",
+          "label": "Top edge at",
+          "type": "range",
+          "min": 0,
+          "max": 0.9,
+          "step": 0.01,
+          "default": 0.3,
+          "hint": "Where the top of the picture stands: a share of the frame's height in the full frame view, of the picture's on the whole tube, where 0 is a steady picture."
+        },
+        {
+          "key": "view",
+          "label": "View",
+          "type": "select",
+          "options": [
+            {
+              "value": "whole",
+              "label": "whole tube"
+            },
+            {
+              "value": "fill",
+              "label": "full frame"
+            }
+          ],
+          "default": "fill",
+          "hint": "Whole tube: the whole picture, with the rim of the glass round it. Full frame: the picture fills the frame, or keeps the framing another filter in the stack gives it."
+        }
+      ]
+    },
+    {
+      "id": "A07",
+      "name": "Empty-channel static",
+      "group": "Signal and tape faults",
+      "kind": "shader",
+      "about": "The noise of a receiver tuned to no station, its gain right up, in place of the picture: short dashes rather than dots, now and then a spark, and a level that drifts unevenly down the glass.",
+      "address": "#A07",
+      "source": "engine/crt/gl/shaders.ts (SIGNAL): uStatic; engine/machina/film.ts during() (static)",
+      "usedIn": "vector film (channel-change cuts), CRT film (the tuner), grid loop",
+      "sampleFootage": "burst",
+      "takesFootage": true,
+      "params": [
+        {
+          "key": "static",
+          "label": "Amount",
+          "type": "range",
+          "min": 0,
+          "max": 1,
+          "step": 0.01,
+          "default": 0.6,
+          "hint": "How much of the picture is lost to the noise. At 1 none of it is left."
+        }
+      ]
+    },
+    {
+      "id": "A08",
+      "name": "Snow",
+      "group": "Signal and tape faults",
+      "kind": "shader",
+      "about": "Fine noise over the picture, a new grain on every frame, as from a weak or distant signal.",
+      "address": "#A08",
+      "source": "engine/crt/gl/shaders.ts (SIGNAL): uSnow",
+      "usedIn": "CRT film, vector film",
+      "sampleFootage": "wait",
+      "takesFootage": true,
+      "params": [
+        {
+          "key": "snow",
+          "label": "Amount",
+          "type": "range",
+          "min": 0,
+          "max": 1,
+          "step": 0.01,
+          "default": 0.3,
+          "hint": "A clean signal has a trace of it, 0.03."
+        }
+      ]
+    },
+    {
+      "id": "A09",
+      "name": "Ghost",
+      "group": "Signal and tape faults",
+      "kind": "shader",
+      "about": "A faint second picture a little to the right, as when the signal also arrives a moment late, by a reflection off a building or a hill.",
+      "address": "#A09",
+      "source": "engine/crt/gl/shaders.ts (SIGNAL): uGhost",
+      "usedIn": "CRT film (the archive opening), vector film",
+      "sampleFootage": "lamp",
+      "takesFootage": true,
+      "params": [
+        {
+          "key": "ghost",
+          "label": "Amount",
+          "type": "range",
+          "min": 0,
+          "max": 1,
+          "step": 0.01,
+          "default": 0.3,
+          "hint": "Strength of the second picture. A clean signal has 0.03, and around 0.12 reads as poor reception."
+        }
+      ]
+    },
+    {
+      "id": "A10",
+      "name": "Sway",
+      "group": "Signal and tape faults",
+      "kind": "shader",
+      "about": "The picture sways from side to side in a slow wave that runs down the glass, as on a weak or badly held signal.",
+      "address": "#A10",
+      "source": "engine/crt/gl/shaders.ts (SIGNAL): uWob; engine/crt/presets.ts ONSET_LINE",
+      "usedIn": "CRT film (0.5 clean, 0.9 to 1.3 on the set and the archive)",
+      "sampleFootage": "engine",
+      "takesFootage": true,
+      "params": [
+        {
+          "key": "wobble",
+          "label": "Sway (px)",
+          "type": "range",
+          "min": 0,
+          "max": 40,
+          "step": 0.5,
+          "default": 10,
+          "hint": "How far the lines swing, in pixels of the 1600-wide picture fed to the tube. A clean signal has 0.5."
+        }
+      ]
+    },
+    {
+      "id": "A11",
+      "name": "Horizontal-hold slip",
+      "group": "Signal and tape faults",
+      "kind": "shader",
+      "about": "The horizontal hold has lost its place: each line starts later than the one above, so the picture leans over and wraps round, with the black of the blanking between.",
+      "address": "#A11",
+      "source": "engine/crt/gl/shaders.ts (SIGNAL): uSlip; engine/crt/presets.ts slipOut/slipIn",
+      "usedIn": "CRT film (up to 0.55 in a cut), vector film (faults)",
+      "sampleFootage": "above",
+      "takesFootage": true,
+      "params": [
+        {
+          "key": "slip",
+          "label": "Slip (widths)",
+          "type": "range",
+          "min": -0.6,
+          "max": 0.6,
+          "step": 0.005,
+          "default": 0.18,
+          "hint": "How far the lines are pushed, as a share of the picture's width. Below zero the picture leans the other way."
+        },
+        {
+          "key": "view",
+          "label": "View",
+          "type": "select",
+          "options": [
+            {
+              "value": "whole",
+              "label": "whole tube"
+            },
+            {
+              "value": "fill",
+              "label": "full frame"
+            }
+          ],
+          "default": "fill",
+          "hint": "Whole tube: the whole picture, with the rim of the glass round it. Full frame: the picture fills the frame, or keeps the framing another filter in the stack gives it."
+        }
+      ]
+    },
+    {
+      "id": "A12",
+      "name": "Degauss",
+      "group": "Signal and tape faults",
+      "kind": "shader",
+      "about": "The degaussing coil thumps: the picture swims, the beams land on the wrong phosphors so patches of false colour drift over it, and it settles. It thumps again about every two seconds.",
+      "address": "#A12",
+      "source": "engine/crt/gl/shaders.ts (SIGNAL): uDegauss; engine/crt/presets.ts thump()",
+      "usedIn": "CRT film",
+      "sampleFootage": "face",
+      "takesFootage": true,
+      "params": [
+        {
+          "key": "coil",
+          "label": "Coil strength",
+          "type": "range",
+          "min": 0,
+          "max": 1,
+          "step": 0.01,
+          "default": 0.45,
+          "hint": "How far the picture swims and how strong the false colour is. The jitter of each thump stays even at 0."
+        },
+        {
+          "key": "len",
+          "label": "Settle (frames)",
+          "type": "range",
+          "min": 4,
+          "max": 60,
+          "step": 1,
+          "default": 12,
+          "hint": "Frames the picture takes to settle after each thump."
+        }
+      ]
+    },
+    {
+      "id": "A13",
+      "name": "VHS tape",
+      "group": "Signal and tape faults",
+      "kind": "shader",
+      "about": "The picture played off a worn VHS tape: no upright is straight, the top lines lean like a flag, the bottom lines shear where the heads switch, colour is coarse and late, the blacks are cold, and a band of torn, snowy lines climbs the picture where the heads lose the track.",
+      "note": "The leaning top and the sheared bottom are at the edges of the picture, which the full frame view crops off. Set View to whole tube to see them.",
+      "address": "#A13",
+      "source": "engine/crt/gl/shaders.ts (SIGNAL): uTape, uTrack, uTapeSeed; engine/crt/presets.ts TAPE, BAD_TAPE",
+      "usedIn": "CRT film, vector film, grid loop",
+      "sampleFootage": "chase",
+      "takesFootage": true,
+      "params": [
+        {
+          "key": "tape",
+          "label": "Wear",
+          "type": "range",
+          "min": 0,
+          "max": 1,
+          "step": 0.01,
+          "default": 0.9,
+          "hint": "How much of the tape's look is laid over the picture."
+        },
+        {
+          "key": "track",
+          "label": "Tracking error",
+          "type": "range",
+          "min": 0,
+          "max": 1,
+          "step": 0.01,
+          "default": 0.35,
+          "hint": "How badly the heads track. About 0.35 is a worn tape, 0.85 one that has nearly lost its track."
+        },
+        {
+          "key": "step",
+          "label": "Hold (frames)",
+          "type": "range",
+          "min": 1,
+          "max": 6,
+          "step": 1,
+          "default": 2,
+          "hint": "Frames each pattern of faults is held before a new one. 2 or 3 gives a stepped, less busy look."
+        },
+        {
+          "key": "view",
+          "label": "View",
+          "type": "select",
+          "options": [
+            {
+              "value": "whole",
+              "label": "whole tube"
+            },
+            {
+              "value": "fill",
+              "label": "full frame"
+            }
+          ],
+          "default": "fill",
+          "hint": "Whole tube: the whole picture, with the rim of the glass round it. Full frame: the picture fills the frame, or keeps the framing another filter in the stack gives it."
+        }
+      ]
+    },
+    {
+      "id": "A14",
+      "name": "Switch-on",
+      "group": "Signal and tape faults",
+      "kind": "shader",
+      "about": "A set switched on: on the dark tube a spot runs out into a line, the line opens into the picture a little too far and comes back, and the bare grey raster flickers away to black. It repeats, with a dark second before each switch-on.",
+      "address": "#A14",
+      "source": "engine/crt/gl/shaders.ts (SIGNAL): uOpen, uRaster; engine/crt/presets.ts powerOn()",
+      "usedIn": "CRT film (its start), vector film",
+      "sampleFootage": "look",
+      "takesFootage": true,
+      "params": [
+        {
+          "key": "slow",
+          "label": "Slower",
+          "type": "range",
+          "min": 1,
+          "max": 8,
+          "step": 0.25,
+          "default": 1,
+          "hint": "How many times longer the switch-on takes. At 1 it lasts 24 frames, under a second."
+        },
+        {
+          "key": "raster",
+          "label": "Raster glow",
+          "type": "range",
+          "min": 0,
+          "max": 2,
+          "step": 0.05,
+          "default": 1,
+          "hint": "Brightness of the grey raster as the picture opens, as a multiple of the usual."
+        },
+        {
+          "key": "view",
+          "label": "View",
+          "type": "select",
+          "options": [
+            {
+              "value": "whole",
+              "label": "whole tube"
+            },
+            {
+              "value": "fill",
+              "label": "full frame"
+            }
+          ],
+          "default": "fill",
+          "hint": "Whole tube: the whole picture, with the rim of the glass round it. Full frame: the picture fills the frame, or keeps the framing another filter in the stack gives it."
+        }
+      ]
+    },
+    {
+      "id": "A15",
+      "name": "Ordered dither",
+      "group": "Signal and tape faults",
+      "kind": "shader",
+      "about": "The picture as an early home computer would hold it: a few levels per colour, with a 4 x 4 Bayer pattern of dots standing in for the shades between. In full colour or in one tint.",
+      "address": "#A15",
+      "source": "engine/crt/gl/shaders.ts (SIGNAL): uDither, uDitherLevels, uDitherMono, uDitherTint; engine/crt/presets.ts DITHER, ONEBIT",
+      "usedIn": "CRT film, vector film (choir cut), grid loop",
+      "sampleFootage": "throttle",
+      "takesFootage": true,
+      "params": [
+        {
+          "key": "size",
+          "label": "Dot size (px)",
+          "type": "range",
+          "min": 0,
+          "max": 20,
+          "step": 0.5,
+          "default": 5,
+          "hint": "Size of one dot, in pixels of the 1600-wide picture fed to the tube. 0 turns the dither off. At 5 or 6 it reads clearly as dots."
+        },
+        {
+          "key": "levels",
+          "label": "Levels",
+          "type": "range",
+          "min": 2,
+          "max": 8,
+          "step": 1,
+          "default": 2,
+          "hint": "Shades each colour is cut to before the dots make up the rest. At 2 each colour is on or off."
+        },
+        {
+          "key": "tint",
+          "label": "Colour",
+          "type": "select",
+          "options": [
+            {
+              "value": "colour",
+              "label": "full colour"
+            },
+            {
+              "value": "white",
+              "label": "white"
+            },
+            {
+              "value": "ice",
+              "label": "ice blue"
+            },
+            {
+              "value": "orange",
+              "label": "orange"
+            }
+          ],
+          "default": "colour",
+          "hint": "Full colour, or the picture's brightness alone in one tint."
+        }
+      ]
+    },
+    {
+      "id": "A16",
+      "name": "Digital glitch",
+      "group": "Signal and tape faults",
+      "kind": "shader",
+      "about": "A digital fault: slices of the picture slide sideways, some smear out from a single column, blocks jump out of place, and some slices part their colours, lose every other pair of lines or carry only noise.",
+      "address": "#A16",
+      "source": "engine/crt/gl/shaders.ts (SIGNAL): uGlitch, uGlitchSeed; engine/crt/presets.ts GLITCH()",
+      "usedIn": "CRT film, vector film (choir cut)",
+      "sampleFootage": "visor",
+      "takesFootage": true,
+      "params": [
+        {
+          "key": "glitch",
+          "label": "Amount",
+          "type": "range",
+          "min": 0,
+          "max": 1,
+          "step": 0.01,
+          "default": 0.5,
+          "hint": "How many slices and blocks break, and how far they move."
+        },
+        {
+          "key": "step",
+          "label": "Hold (frames)",
+          "type": "range",
+          "min": 1,
+          "max": 8,
+          "step": 1,
+          "default": 2,
+          "hint": "Frames each pattern of the fault is held before a new one."
+        }
+      ]
+    },
+    {
+      "id": "A17",
+      "name": "Bare raster",
+      "group": "Signal and tape faults",
+      "kind": "shader",
+      "about": "The tube's raster lit with no signal on it, a grey field of scan lines, as a set shows for a moment after switch-on. Over the picture it lifts the blacks into lit lines.",
+      "address": "#A17",
+      "source": "engine/crt/gl/shaders.ts (SIGNAL): uRaster; engine/crt/presets.ts powerOn()",
+      "usedIn": "CRT film, vector film",
+      "sampleFootage": "wait",
+      "takesFootage": true,
+      "params": [
+        {
+          "key": "raster",
+          "label": "Brightness",
+          "type": "range",
+          "min": 0,
+          "max": 1,
+          "step": 0.01,
+          "default": 0.3,
+          "hint": "Brightness of the grey field."
+        },
+        {
+          "key": "picture",
+          "label": "Show picture",
+          "type": "toggle",
+          "default": true,
+          "hint": "Off: the raster alone, without the video."
+        }
+      ]
+    },
+    {
+      "id": "A18",
+      "name": "Picture wall",
+      "group": "Signal and tape faults",
+      "kind": "shader",
+      "about": "The picture repeated across and down the tube, as an old video mixer could multiply a picture into a wall of itself. Signal faults in the stack fall across the wall as a whole.",
+      "address": "#A18",
+      "source": "engine/machina/gl/shaders.ts (SIGNAL): uTile; engine/machina/gl/look.ts Look.tile",
+      "usedIn": "vector film (third cut: 2 x 2 to 4 x 4)",
+      "sampleFootage": "chain",
+      "takesFootage": true,
+      "params": [
+        {
+          "key": "across",
+          "label": "Across",
+          "type": "range",
+          "min": 1,
+          "max": 8,
+          "step": 1,
+          "default": 3
+        },
+        {
+          "key": "down",
+          "label": "Down",
+          "type": "range",
+          "min": 1,
+          "max": 8,
+          "step": 1,
+          "default": 3
+        }
+      ]
+    },
+    {
+      "id": "B01",
+      "name": "Dots",
+      "group": "Footage treatments",
+      "kind": "browser",
+      "about": "A halftone screen: bright areas become large dots, dark areas none. The picture is turned grey, softened and laid under a grid of soft round dots, then pushed to hard contrast so every cell is a clean dot.",
+      "address": "#B01",
+      "source": "app/src/reel/dc/Footage.tsx: Footage mode \"dots\", prop dot (Screened)",
+      "usedIn": "Reel (44 s, 4K) and its director's cut",
+      "sampleFootage": "look",
+      "takesFootage": true,
+      "params": [
+        {
+          "key": "dot",
+          "label": "Pitch (px)",
+          "type": "range",
+          "min": 4,
+          "max": 48,
+          "step": 1,
+          "default": 15,
+          "hint": "Distance between dots, in pixels of a 1920-wide frame. 13 to 16 gives a fine screen."
+        }
+      ]
+    },
+    {
+      "id": "B02",
+      "name": "Hard contrast",
+      "group": "Footage treatments",
+      "kind": "browser",
+      "about": "Pure black and white with nothing between: the picture turned grey and pushed to a very hard contrast.",
+      "address": "#B02",
+      "source": "app/src/reel/dc/Footage.tsx: Footage mode \"hard\"",
+      "usedIn": "Reel (44 s, 4K) and its director's cut",
+      "sampleFootage": "front",
+      "takesFootage": true,
+      "params": [
+        {
+          "key": "bright",
+          "label": "Exposure",
+          "type": "range",
+          "min": 0.3,
+          "max": 2,
+          "step": 0.01,
+          "default": 1,
+          "hint": "Brightens or darkens the picture before the cut, which moves where black meets white."
+        }
+      ]
+    },
+    {
+      "id": "B03",
+      "name": "Grit",
+      "group": "Footage treatments",
+      "kind": "browser",
+      "about": "Black and white with grain eating the edges: photographed grain is laid over the softened picture before a hard contrast decides every pixel, so each edge falls where the grain puts it. The grain changes every other frame.",
+      "address": "#B03",
+      "source": "app/src/reel/dc/Footage.tsx: Footage mode \"grit\" (Gritty)",
+      "usedIn": "Reel (44 s, 4K) and its director's cut",
+      "sampleFootage": "socket",
+      "takesFootage": true,
+      "params": [
+        {
+          "key": "bright",
+          "label": "Exposure",
+          "type": "range",
+          "min": 0.3,
+          "max": 2,
+          "step": 0.01,
+          "default": 1,
+          "hint": "Brightens or darkens the picture before the cut, which moves where black meets white."
+        }
+      ]
+    },
+    {
+      "id": "B04",
+      "name": "Thermal blocks",
+      "group": "Footage treatments",
+      "kind": "browser",
+      "about": "A blocky thermal read-out: the picture is cut into small cells in columns, each cell takes one reading, and the readings are painted in 14 stepped colours from black through blue, cyan and white to yellow, orange and red, with dark gaps between the columns.",
+      "address": "#B04",
+      "source": "app/src/reel/dc/Footage.tsx: Footage mode \"heat\" (Heated)",
+      "usedIn": "Reel (44 s, 4K) and its director's cut",
+      "sampleFootage": "burst",
+      "takesFootage": true,
+      "params": [
+        {
+          "key": "bright",
+          "label": "Exposure",
+          "type": "range",
+          "min": 0.3,
+          "max": 2.5,
+          "step": 0.01,
+          "default": 1,
+          "hint": "Brighter reads hotter."
+        },
+        {
+          "key": "contrast",
+          "label": "Contrast",
+          "type": "range",
+          "min": 0.4,
+          "max": 2.5,
+          "step": 0.01,
+          "default": 1.08,
+          "hint": "Contrast of the picture before it is read. Higher pushes more of it to the ends of the scale."
+        }
+      ]
+    },
+    {
+      "id": "B05",
+      "name": "VHS",
+      "group": "Footage treatments",
+      "kind": "browser",
+      "about": "A worn VHS copy: soft brightness that rings at edges, coarse late colour with red and blue fringes, lines pulled sideways, sheared lines at the bottom, snow, cold lifted blacks, a bounce and a pumping level. Where the heads lose the track a torn band climbs the picture.",
+      "address": "#B05",
+      "source": "app/src/reel/dc/Footage.tsx: Footage mode \"vhs\", props glitch, roll (Vhs)",
+      "usedIn": "Reel (44 s, 4K) and its director's cut",
+      "sampleFootage": "far",
+      "takesFootage": true,
+      "params": [
+        {
+          "key": "glitch",
+          "label": "Tracking",
+          "type": "range",
+          "min": 0,
+          "max": 1,
+          "step": 0.01,
+          "default": 0.3,
+          "hint": "How badly the tape tracks: 0 is a steady copy, 1 a torn one. Around 0.15 is worn but watchable."
+        },
+        {
+          "key": "roll",
+          "label": "Vertical hold",
+          "type": "range",
+          "min": 0,
+          "max": 1,
+          "step": 0.01,
+          "default": 0,
+          "hint": "How far the picture has slipped up out of vertical hold. Around 0.3 catches it mid-roll."
+        }
+      ]
+    },
+    {
+      "id": "B06",
+      "name": "CRT monitor",
+      "group": "Footage treatments",
+      "kind": "browser",
+      "about": "The picture on an old monitor, as a camera sees it: the bulging glass squeezes it toward the edges and bows its border, red and blue part away from the centre, and the phosphor glows, with scan lines, colour stripes and a dark bar drifting down.",
+      "address": "#B06",
+      "source": "app/src/reel/dc/Footage.tsx: Footage mode \"crt\", props bulge, phosphor, tilt, screen, fringe (Crt)",
+      "usedIn": "Reel (44 s, 4K) and its director's cut",
+      "sampleFootage": "profile",
+      "takesFootage": true,
+      "params": [
+        {
+          "key": "bulge",
+          "label": "Bulge",
+          "type": "range",
+          "min": 0,
+          "max": 3,
+          "step": 0.01,
+          "default": 1.1,
+          "hint": "How strongly the glass bulges. 1 is a small old tube, and 0.8 to 1.5 looks natural."
+        },
+        {
+          "key": "phosphor",
+          "label": "Phosphor",
+          "type": "range",
+          "min": 0,
+          "max": 1,
+          "step": 0.01,
+          "default": 0.9,
+          "hint": "Scan lines, colour stripes and the drifting bar. 0 leaves only the glass."
+        },
+        {
+          "key": "tiltX",
+          "label": "Tilt up/down",
+          "type": "range",
+          "min": -25,
+          "max": 25,
+          "step": 0.1,
+          "default": 2.5,
+          "hint": "Degrees the monitor is turned about its level axis."
+        },
+        {
+          "key": "tiltY",
+          "label": "Tilt left/right",
+          "type": "range",
+          "min": -35,
+          "max": 35,
+          "step": 0.1,
+          "default": -9,
+          "hint": "Degrees the monitor is turned about its upright axis."
+        },
+        {
+          "key": "screen",
+          "label": "Screen size",
+          "type": "range",
+          "min": 0.5,
+          "max": 1,
+          "step": 0.01,
+          "default": 1,
+          "hint": "1 fills the frame. Below 1 the rounded edge of the tube shows."
+        },
+        {
+          "key": "fringe",
+          "label": "Colour fringe",
+          "type": "range",
+          "min": 0,
+          "max": 40,
+          "step": 0.5,
+          "default": 7,
+          "hint": "How far red and blue part at the corners of the glass, in pixels of a 1920-wide frame."
+        }
+      ]
+    },
+    {
+      "id": "B07",
+      "name": "Tube halftone",
+      "group": "Footage treatments",
+      "kind": "shader",
+      "about": "A halftone screen on the tube: one round dot in every cell of a square grid, sized by the brightness under it, in a cool blue-white.",
+      "address": "#B07",
+      "source": "engine/crt/gl/shaders.ts (SIGNAL, plate()): uPlateFx; engine/crt/gl/look.ts Plate \"dots\", uPlateCell",
+      "usedIn": "CRT film (cell 13), grid loop (cells 14 to 22)",
+      "sampleFootage": "socket",
+      "takesFootage": true,
+      "params": [
+        {
+          "key": "cell",
+          "label": "Pitch (px)",
+          "type": "range",
+          "min": 4,
+          "max": 48,
+          "step": 1,
+          "default": 13,
+          "hint": "Distance between dots, in pixels of the 1600-wide picture fed to the tube."
+        },
+        {
+          "key": "gain",
+          "label": "Brightness",
+          "type": "range",
+          "min": 0.1,
+          "max": 1.5,
+          "step": 0.01,
+          "default": 0.6
+        }
+      ]
+    },
+    {
+      "id": "B08",
+      "name": "Mosaic",
+      "group": "Footage treatments",
+      "kind": "shader",
+      "about": "The picture as tall tiles in a few steps of grey, with a dark seam between the columns. Now and then a tile flips to the next step as the noise under it changes.",
+      "address": "#B08",
+      "source": "engine/crt/gl/shaders.ts (SIGNAL, plate()): uPlateFx; engine/crt/gl/look.ts Plate \"mosaic\", uPlateCell",
+      "usedIn": "CRT film engine (not used in a cut)",
+      "sampleFootage": "look",
+      "takesFootage": true,
+      "params": [
+        {
+          "key": "cell",
+          "label": "Tile width (px)",
+          "type": "range",
+          "min": 4,
+          "max": 80,
+          "step": 1,
+          "default": 16,
+          "hint": "In pixels of the 1600-wide picture fed to the tube. Tiles are half as tall again as they are wide."
+        },
+        {
+          "key": "gain",
+          "label": "Brightness",
+          "type": "range",
+          "min": 0.1,
+          "max": 1.5,
+          "step": 0.01,
+          "default": 0.9
+        }
+      ]
+    },
+    {
+      "id": "B09",
+      "name": "Thermal camera",
+      "group": "Footage treatments",
+      "kind": "shader",
+      "about": "The picture as a thermal camera's read-out: brightness cut into fifteen steps and coloured on a scale from black through blue, cyan and white to yellow, orange and red.",
+      "address": "#B09",
+      "source": "engine/crt/gl/shaders.ts (SIGNAL, plate()): uPlateFx; engine/crt/gl/look.ts Plate \"heat\" (heat())",
+      "usedIn": "CRT film (gain 0.42 to 0.5), grid loop (0.5)",
+      "sampleFootage": "face",
+      "takesFootage": true,
+      "params": [
+        {
+          "key": "gain",
+          "label": "Heat",
+          "type": "range",
+          "min": 0.1,
+          "max": 2,
+          "step": 0.01,
+          "default": 0.5,
+          "hint": "Moves the picture along the scale: higher reads hotter."
+        },
+        {
+          "key": "negative",
+          "label": "Negative",
+          "type": "toggle",
+          "default": false,
+          "hint": "Dark areas read hot."
+        }
+      ]
+    },
+    {
+      "id": "B10",
+      "name": "Hard threshold",
+      "group": "Footage treatments",
+      "kind": "shader",
+      "about": "Pure black and white: brightness cut at one level, with only a narrow step between, in a cool blue-white.",
+      "address": "#B10",
+      "source": "engine/crt/gl/shaders.ts (SIGNAL, plate()): uPlateFx; engine/crt/gl/look.ts Plate \"hard\"",
+      "usedIn": "CRT film",
+      "sampleFootage": "throttle",
+      "takesFootage": true,
+      "params": [
+        {
+          "key": "gain",
+          "label": "Brightness",
+          "type": "range",
+          "min": 0.05,
+          "max": 1.5,
+          "step": 0.01,
+          "default": 0.6,
+          "hint": "Brightness of the whites. The cut stays where it is."
+        },
+        {
+          "key": "negative",
+          "label": "Negative",
+          "type": "toggle",
+          "default": false,
+          "hint": "Swaps black and white."
+        }
+      ]
+    },
+    {
+      "id": "B11",
+      "name": "Saturation",
+      "group": "Footage treatments",
+      "kind": "shader",
+      "about": "The picture in its own colours on the tube, with a control over how much colour is kept: 1 unchanged, 0 grey, above 1 pushed. On black-and-white footage only the brightness changes.",
+      "address": "#B11",
+      "source": "engine/crt/gl/shaders.ts (SIGNAL, plate()): uPlateFx; engine/crt/gl/look.ts Plate \"colour\", uPlateSat",
+      "usedIn": "CRT film (the archive opening: sat 1.2, gain 0.62, gamma 1.25)",
+      "sampleFootage": "m-figure",
+      "takesFootage": true,
+      "params": [
+        {
+          "key": "sat",
+          "label": "Saturation",
+          "type": "range",
+          "min": 0,
+          "max": 3,
+          "step": 0.01,
+          "default": 1.2
+        },
+        {
+          "key": "gain",
+          "label": "Brightness",
+          "type": "range",
+          "min": 0.1,
+          "max": 1.5,
+          "step": 0.01,
+          "default": 0.75
+        }
+      ]
+    },
+    {
+      "id": "B12",
+      "name": "Scan processor",
+      "group": "Footage treatments",
+      "kind": "shader",
+      "about": "An analogue scan processor: the video does not light the screen, it bends a raster of lines, each pushed out of place by the brightness under it, so the subject becomes a relief drawn in light. The picture comes off a copied tape, and a camera watches the display from a little to one side.",
+      "note": "It is heavy, about 51 passes a frame: on a slow computer it plays slower, never skipping a frame. It needs a browser that can draw into float buffers, a part of WebGL 2. Where there are none, the picture stays empty and the page says so.",
+      "address": "#B12",
+      "source": "engine/machina/video/scan.ts (the machine and its numbers), engine/machina/gl/scan.ts and scan-shaders.ts (its passes), engine/machina/video/looks.ts (LOOKS.hand, LOOKS.profile), engine/machina/gl/dub-deck.ts and dub-stage.ts (the tape at its source); engine/machina/shots.ts hand(), profile()",
+      "usedIn": "vector film, choir cut (the hand, the face)",
+      "sampleFootage": "m-hand",
+      "takesFootage": true,
+      "params": [
+        {
+          "key": "plays",
+          "label": "Loop",
+          "type": "select",
+          "options": [
+            {
+              "value": "clip",
+              "label": "off"
+            },
+            {
+              "value": "shot",
+              "label": "40 frames, focus pull"
+            }
+          ],
+          "default": "clip",
+          "hint": "Off: the whole video plays through the machine as it is set up. 40 frames: the machine replays its own 40 frames again and again, the same each time, while the video plays on. On the matching sample clip, the clip's 40 frames repeat with it."
+        },
+        {
+          "key": "copies",
+          "label": "Tape copies",
+          "type": "range",
+          "min": 0,
+          "max": 8,
+          "step": 1,
+          "default": 3,
+          "hint": "How many times the video is copied from deck to deck before the processor reads it. 0: no tape, the processor reads the video itself."
+        },
+        {
+          "key": "density",
+          "label": "Lines",
+          "type": "range",
+          "min": 0.5,
+          "max": 2.5,
+          "step": 0.05,
+          "default": 1,
+          "hint": "Number of raster lines, as a multiple of the processor's own: 1 is 156 lines, or 180 on the sample of a head turning."
+        },
+        {
+          "key": "push",
+          "label": "Deflection",
+          "type": "range",
+          "min": 0,
+          "max": 3,
+          "step": 0.05,
+          "default": 1,
+          "hint": "How far full brightness pushes a line out of place, as a multiple of the processor's own."
+        },
+        {
+          "key": "haze",
+          "label": "Glass haze",
+          "type": "range",
+          "min": 0,
+          "max": 2,
+          "step": 0.05,
+          "default": 0,
+          "hint": "A wide haze of light scattered in the display's glass, on top of the lens's own glow. 0: none."
+        },
+        {
+          "key": "focus",
+          "label": "Defocus (px)",
+          "type": "range",
+          "min": 0,
+          "max": 9,
+          "step": 0.1,
+          "default": 0,
+          "hint": "Blur of the display, in pixels of the 1600-wide picture, added to its sharp focus. 9 is far out of focus."
+        }
+      ]
+    },
+    {
+      "id": "B13",
+      "name": "Colourizer",
+      "group": "Footage treatments",
+      "kind": "shader",
+      "about": "A video colourizer: brightness is looked up in a wheel of colours that keeps turning, edges are raised and feedback draws rings of interference. With steps set, the colours fall into bands whose thresholds chatter.",
+      "note": "Its colours turn in a loop that starts again every 40 frames. It brings its own tube, lens and camera: tube and lens filters change it only when they come after it.",
+      "address": "#B13",
+      "source": "engine/machina/video/treat.ts, engine/machina/video/looks.ts, engine/machina/gl/shaders.ts (VIDEO): kind \"synth\" (LOOKS.eye)",
+      "usedIn": "vector film, choir cut (the eye, the faces); grid loop",
+      "sampleFootage": "m-eye",
+      "takesFootage": true,
+      "params": [
+        {
+          "key": "wheel",
+          "label": "Wheel",
+          "type": "select",
+          "options": [
+            {
+              "value": "0",
+              "label": "Spectrum"
+            },
+            {
+              "value": "1",
+              "label": "Ultraviolet"
+            },
+            {
+              "value": "2",
+              "label": "Ember"
+            },
+            {
+              "value": "3",
+              "label": "Magenta and cyan"
+            }
+          ],
+          "default": "0",
+          "hint": "The colours the wheel goes through."
+        },
+        {
+          "key": "turns",
+          "label": "Turns",
+          "type": "range",
+          "min": 0.1,
+          "max": 4,
+          "step": 0.01,
+          "default": 0.85,
+          "hint": "How many times the wheel goes round from black to white: more turns, more bands of colour."
+        },
+        {
+          "key": "levels",
+          "label": "Steps",
+          "type": "range",
+          "min": 0,
+          "max": 16,
+          "step": 1,
+          "default": 0,
+          "hint": "Cuts the colours into this many steps, with chattering thresholds. 0 is smooth, and around 7 gives bold bands."
+        }
+      ]
+    },
+    {
+      "id": "B14",
+      "name": "Overdriven studio chain",
+      "group": "Footage treatments",
+      "kind": "shader",
+      "about": "A picture through a studio chain pushed too far: an overloaded camera tube, a processor and a colourizer switched between ten states, and a VHS deck that drops out in white comets, shown on a coarse 110-line monitor and recorded by an overexposed camera with its lens wide open, so only a band is sharp.",
+      "note": "Its states switch on a 40-frame schedule, and each round the tape is struck twice, with a different fault each time. Hold one state to stop the switching and, with Loop off, the faults. It is set for a dark subject against a light wall. It is heavy, about 66 passes a frame: on a slow computer it plays slower, never skipping a state. It needs a browser that can draw into float buffers, a part of WebGL 2. Where there are none, the picture stays empty and the page says so.",
+      "address": "#B14",
+      "source": "engine/machina/video/treat.ts (Video, kind pickup; Deck), engine/machina/gl/pickup.ts and pickup-engine.ts (its passes), engine/machina/video/looks.ts (FIGURE_CAMERA, FIGURE_STATES, the schedule); engine/machina/shots.ts figure(), FIGURE_CAM; engine/machina/gl/look.ts (Lens.knee, matrix)",
+      "usedIn": "vector film, choir cut (the figure)",
+      "sampleFootage": "m-figure",
+      "takesFootage": true,
+      "params": [
+        {
+          "key": "plays",
+          "label": "Loop",
+          "type": "select",
+          "options": [
+            {
+              "value": "clip",
+              "label": "off"
+            },
+            {
+              "value": "shot",
+              "label": "40 frames, same faults"
+            }
+          ],
+          "default": "clip",
+          "hint": "Off: the whole video plays through the machine as it is set up. 40 frames: the machine replays its own 40 frames again and again, the same each time, while the video plays on. On the matching sample clip, the clip's 40 frames repeat with it."
+        },
+        {
+          "key": "state",
+          "label": "State",
+          "type": "select",
+          "options": [
+            {
+              "value": "film",
+              "label": "switching on a schedule"
+            },
+            {
+              "value": "pink",
+              "label": "red subject, cream highlights"
+            },
+            {
+              "value": "pinklit",
+              "label": "red subject on a blue ground"
+            },
+            {
+              "value": "blue",
+              "label": "pale blue subject, red outline"
+            },
+            {
+              "value": "pinkneg",
+              "label": "dark subject on a pink ground"
+            },
+            {
+              "value": "blueneg",
+              "label": "dark subject on blue, pale edge"
+            },
+            {
+              "value": "dim",
+              "label": "red beaded outline, comets"
+            },
+            {
+              "value": "dimlit",
+              "label": "red beaded outline on blue"
+            },
+            {
+              "value": "dark",
+              "label": "faint dots, bright comets"
+            },
+            {
+              "value": "darklit",
+              "label": "bright comets on a blue ground"
+            },
+            {
+              "value": "rows",
+              "label": "subject in dotted blue rows"
+            }
+          ],
+          "default": "film",
+          "hint": "The processor's and the colourizer's switches. Hold one state to look at it."
+        },
+        {
+          "key": "exposure",
+          "label": "Camera exposure",
+          "type": "range",
+          "min": 1,
+          "max": 48,
+          "step": 0.5,
+          "default": 24,
+          "hint": "How far the camera watching the monitor is overexposed, as a multiple of a normal exposure."
+        },
+        {
+          "key": "copies",
+          "label": "Tape copies",
+          "type": "range",
+          "min": 0,
+          "max": 8,
+          "step": 1,
+          "default": 4,
+          "hint": "How many times the picture is copied through the VHS deck, between the processor and the colourizer. 0: no tape, and so no comets."
+        },
+        {
+          "key": "gain",
+          "label": "Overload",
+          "type": "range",
+          "min": 0.5,
+          "max": 8,
+          "step": 0.05,
+          "default": 1.5,
+          "hint": "Light on the first camera tube, as a multiple of what it can take. Above 1 the light wall's charge spreads round the subject's edges."
+        },
+        {
+          "key": "aperture",
+          "label": "Aperture (px)",
+          "type": "range",
+          "min": 0,
+          "max": 800,
+          "step": 5,
+          "default": 495,
+          "hint": "Size of the blur disc away from the sharp band, in pixels of a 1920-wide frame. 0: everything sharp."
+        }
+      ]
+    },
+    {
+      "id": "B15",
+      "name": "Stipple",
+      "group": "Footage treatments",
+      "kind": "shader",
+      "about": "The picture as grain: a dot wherever a throw of dice falls under the brightness, thrown again every few frames, over a faint haze. The grains start blue and turn magenta and denser in a cycle that begins again every 40 frames.",
+      "note": "It brings its own tube, lens and camera: tube and lens filters change it only when they come after it.",
+      "address": "#B15",
+      "source": "engine/machina/video/treat.ts, engine/machina/video/looks.ts, engine/machina/gl/shaders.ts (VIDEO): kind \"stipple\" (LOOKS.hands)",
+      "usedIn": "vector film, choir cut (the two hands)",
+      "sampleFootage": "m-hands",
+      "takesFootage": true,
+      "params": [
+        {
+          "key": "grain",
+          "label": "Grain size (px)",
+          "type": "range",
+          "min": 1,
+          "max": 20,
+          "step": 0.5,
+          "default": 5
+        },
+        {
+          "key": "density",
+          "label": "Density",
+          "type": "range",
+          "min": 0.1,
+          "max": 3,
+          "step": 0.05,
+          "default": 1.3,
+          "hint": "How many dots are thrown: more fills the bright parts."
+        },
+        {
+          "key": "every",
+          "label": "Redraw (frames)",
+          "type": "range",
+          "min": 1,
+          "max": 10,
+          "step": 1,
+          "default": 2,
+          "hint": "Frames each throw of dots is held before the next."
+        }
+      ]
+    },
+    {
+      "id": "B16",
+      "name": "Colour-lock bands",
+      "group": "Footage treatments",
+      "kind": "shader",
+      "about": "A tape that has lost its colour lock: bands of the picture in one colour only, red, green, blue or magenta, with a few lines of pure colour, drawn again every two frames.",
+      "note": "It is shown over the look of Colourizer, B13, at its default settings, with that filter's own tube, lens and camera. With both in a stack, the later one replaces the other.",
+      "address": "#B16",
+      "source": "engine/machina/video/treat.ts, engine/machina/video/looks.ts, engine/machina/gl/shaders.ts (VIDEO): uBands (Video.bands); LOOKS.eye",
+      "usedIn": "vector film, choir cut (the eye)",
+      "sampleFootage": "m-eye",
+      "takesFootage": true,
+      "params": [
+        {
+          "key": "bands",
+          "label": "Amount",
+          "type": "range",
+          "min": 0,
+          "max": 1,
+          "step": 0.01,
+          "default": 0.7,
+          "hint": "How much of the picture breaks into bands of one colour."
+        }
+      ]
+    },
+    {
+      "id": "B17",
+      "name": "Worn tape",
+      "group": "Footage treatments",
+      "kind": "browser",
+      "about": "A worn VHS tape whose tracking keeps slipping: every few seconds the picture tears into noise and sheared lines and jumps out of vertical hold, then settles back into a soft, steady but worn copy with late colour, snow and lifted blacks.",
+      "address": "#B17",
+      "source": "app/src/reel/draw.tsx: WornTape and tapeAt (the tape of E08's Worn tape switch), drawn by Footage mode \"vhs\" (Vhs) in app/src/reel/dc/Footage.tsx",
+      "usedIn": "Reel, director's cut only",
+      "sampleFootage": "far",
+      "takesFootage": true,
+      "params": [
+        {
+          "key": "every",
+          "label": "Every (s)",
+          "type": "range",
+          "min": 1.5,
+          "max": 8,
+          "step": 0.5,
+          "default": 3,
+          "hint": "Seconds from one loss of tracking to the next."
+        },
+        {
+          "key": "tracking",
+          "label": "Tracking",
+          "type": "range",
+          "min": 0,
+          "max": 1,
+          "step": 0.01,
+          "default": 1,
+          "hint": "How badly the picture tears while the tracking is lost: 0 hardly at all, 1 torn right through."
+        },
+        {
+          "key": "settle",
+          "label": "Settles in (s)",
+          "type": "range",
+          "min": 0.2,
+          "max": 3,
+          "step": 0.1,
+          "default": 0.6,
+          "hint": "Seconds from the loss until the picture is steady again."
+        },
+        {
+          "key": "slip",
+          "label": "Vertical slip",
+          "type": "range",
+          "min": 0,
+          "max": 1,
+          "step": 0.01,
+          "default": 0.34,
+          "hint": "How far the picture jumps out of vertical hold as the tracking catches. 0 keeps it still."
+        },
+        {
+          "key": "wear",
+          "label": "Wear",
+          "type": "range",
+          "min": 0,
+          "max": 1,
+          "step": 0.01,
+          "default": 0.1,
+          "hint": "How worn the picture is once it has settled: 0 is a steady copy, still soft and noisy as tape is. Above 0.1 a torn band keeps climbing it."
+        }
+      ]
+    },
+    {
+      "id": "C01",
+      "name": "RGB split",
+      "group": "Lens, camera and print",
+      "kind": "browser",
+      "about": "A simple lens fringe: the picture is split into red, green and blue, each enlarged a slightly different amount about the centre, the outer two softened, and the three added back. Nothing is shifted sideways, so the frame edges get no hard coloured lines.",
+      "address": "#C01",
+      "source": "app/src/reel/fx/PostFX.tsx: PostFX prop aberration",
+      "usedIn": "The square films (15 s Main and 30 s Main30)",
+      "sampleFootage": "headon",
+      "takesFootage": true,
+      "params": [
+        {
+          "key": "aberration",
+          "label": "Aberration",
+          "type": "range",
+          "min": 0,
+          "max": 0.05,
+          "step": 0.001,
+          "default": 0.013,
+          "hint": "How much larger red is drawn than blue: 0.01 makes red 2% larger."
+        }
+      ]
+    },
+    {
+      "id": "C02",
+      "name": "Chromatic aberration",
+      "group": "Lens, camera and print",
+      "kind": "browser",
+      "about": "Aberration built the way glass makes it: the picture is resampled at several points along the spectrum, each enlarged a little differently about the centre and added back in its own colour, so every edge smears into a smooth rainbow that widens toward the corners.",
+      "address": "#C02",
+      "source": "app/src/reel/lens.tsx: Lens props ca, curve, steps",
+      "usedIn": "Reel (44 s, 4K) and its director's cut",
+      "sampleFootage": "engine",
+      "takesFootage": true,
+      "params": [
+        {
+          "key": "ca",
+          "label": "Aberration (px)",
+          "type": "range",
+          "min": 0,
+          "max": 60,
+          "step": 0.5,
+          "default": 36,
+          "hint": "How far the two ends of the spectrum part at the corners, in pixels of a 1920-wide frame: 3 is a quiet lens, 12 a strong one, 30 and up a hit."
+        },
+        {
+          "key": "curve",
+          "label": "Curve",
+          "type": "select",
+          "options": [
+            {
+              "value": "lens",
+              "label": "lens: fast toward the corners"
+            },
+            {
+              "value": "scale",
+              "label": "scale: even from the centre"
+            }
+          ],
+          "default": "lens",
+          "hint": "Lens keeps the middle of the frame almost clean. Scale suits short, strong hits."
+        },
+        {
+          "key": "steps",
+          "label": "Colour samples",
+          "type": "range",
+          "min": 0,
+          "max": 25,
+          "step": 1,
+          "default": 0,
+          "hint": "More gives a smoother rainbow, fewer shows steps of colour. 0 chooses for you, from 7 to 25 as the aberration grows."
+        }
+      ]
+    },
+    {
+      "id": "C03",
+      "name": "Lens finish",
+      "group": "Lens, camera and print",
+      "kind": "shader",
+      "about": "What the camera's lens and the print add last: barrel distortion, colour fringes toward the corners, a darkening vignette and grain. The defaults are those of a wide lens.",
+      "address": "#C03",
+      "source": "engine/crt/gl/shaders.ts (final): uK, uCA, uVig, uGrain; engine/crt/gl/look.ts LENS, engine/crt/presets.ts WIDE_LENS",
+      "usedIn": "CRT film, vector film, grid loop",
+      "sampleFootage": "far",
+      "takesFootage": true,
+      "params": [
+        {
+          "key": "distort",
+          "label": "Distortion",
+          "type": "range",
+          "min": 0,
+          "max": 0.5,
+          "step": 0.005,
+          "default": 0.14,
+          "hint": "How much the picture bows outward. A plain lens has 0.05, a wide one about 0.14."
+        },
+        {
+          "key": "ca",
+          "label": "Colour fringes",
+          "type": "range",
+          "min": 0,
+          "max": 0.12,
+          "step": 0.001,
+          "default": 0.019,
+          "hint": "How far colours part toward the corners. A plain lens has 0.012, a wide one about 0.019."
+        },
+        {
+          "key": "vignette",
+          "label": "Vignette",
+          "type": "range",
+          "min": 0,
+          "max": 3,
+          "step": 0.05,
+          "default": 1.1
+        },
+        {
+          "key": "grain",
+          "label": "Grain",
+          "type": "range",
+          "min": 0,
+          "max": 0.4,
+          "step": 0.005,
+          "default": 0.06,
+          "hint": "A plain finish has 0.045."
+        }
+      ]
+    },
+    {
+      "id": "C04",
+      "name": "Depth of field with bokeh",
+      "group": "Lens, camera and print",
+      "kind": "shader",
+      "about": "The camera swung to one side of the glass with its lens wide open, so one side of the picture is nearer than the other and only a band is sharp. Out of focus every point becomes a disc with a bright rim, green behind the focus and magenta in front of it.",
+      "address": "#C04",
+      "source": "engine/crt/gl/shaders.ts (focus): uAperture, uFocus, uBokeh, uFringe; engine/crt/gl/look.ts Cam.yaw/aperture/focus; engine/machina/presets.ts side()",
+      "usedIn": "CRT film (yaw 24 to 40, aperture 110 to 210), vector film",
+      "sampleFootage": "engine",
+      "takesFootage": true,
+      "params": [
+        {
+          "key": "yaw",
+          "label": "Angle (degrees)",
+          "type": "range",
+          "min": -45,
+          "max": 45,
+          "step": 1,
+          "default": 30,
+          "hint": "How far the camera is swung to one side. Below zero it swings to the other side."
+        },
+        {
+          "key": "aperture",
+          "label": "Blur (px)",
+          "type": "range",
+          "min": 0,
+          "max": 300,
+          "step": 1,
+          "default": 150,
+          "hint": "Size of the blur disc where the glass is twice or half as far as the focus, in pixels of a 1920-wide frame. 0: all sharp."
+        },
+        {
+          "key": "focus",
+          "label": "Focus point",
+          "type": "range",
+          "min": 0,
+          "max": 1,
+          "step": 0.01,
+          "default": 0.5,
+          "hint": "Where across the picture it is sharp: 0 the left edge, 1 the right."
+        }
+      ]
+    },
+    {
+      "id": "C05",
+      "name": "Bloom",
+      "group": "Lens, camera and print",
+      "kind": "shader",
+      "about": "Light spreading in the lens: blurred copies of the picture at growing sizes are added back. The tube works in linear light, where a lit cell can be many times brighter than white, so highlights glow.",
+      "address": "#C05",
+      "source": "engine/crt/gl/shaders.ts (down, up, final): uBloom; engine/crt/gl/look.ts Lens.bloom, bloomRadius",
+      "usedIn": "CRT film, vector film, grid loop",
+      "sampleFootage": "headon",
+      "takesFootage": true,
+      "params": [
+        {
+          "key": "bloom",
+          "label": "Bloom",
+          "type": "range",
+          "min": 0,
+          "max": 3,
+          "step": 0.01,
+          "default": 1.1,
+          "hint": "Strength of the glow. Around 0.6 is a clean lens, 1.1 a strong glow."
+        },
+        {
+          "key": "radius",
+          "label": "Radius (px)",
+          "type": "range",
+          "min": 2,
+          "max": 120,
+          "step": 1,
+          "default": 34,
+          "hint": "How far the glow reaches. A plain lens has 26."
+        }
+      ]
+    },
+    {
+      "id": "C06",
+      "name": "Band tear",
+      "group": "Lens, camera and print",
+      "kind": "browser",
+      "about": "The frame torn sideways in bands: its height is cut into a few chunky bands, each pushed left or right, with a new layout every other frame. Always on, or in short hits that die away.",
+      "address": "#C06",
+      "source": "app/src/reel/lens.tsx: Lens prop tear { amt, seed, bands }",
+      "usedIn": "Reel (44 s, 4K) and its director's cut; the same tear is in the square films' PostFX",
+      "sampleFootage": "chase",
+      "takesFootage": true,
+      "params": [
+        {
+          "key": "amount",
+          "label": "Amount (px)",
+          "type": "range",
+          "min": 0,
+          "max": 80,
+          "step": 0.5,
+          "default": 30,
+          "hint": "Largest sideways shift, in pixels of a 1920-wide frame. 18 to 30 is a strong tear."
+        },
+        {
+          "key": "bands",
+          "label": "Bands",
+          "type": "range",
+          "min": 1,
+          "max": 16,
+          "step": 1,
+          "default": 6,
+          "hint": "Roughly how many bands fit the frame's height. 5 to 8 reads well."
+        },
+        {
+          "key": "rhythm",
+          "label": "Rhythm",
+          "type": "select",
+          "options": [
+            {
+              "value": "held",
+              "label": "held: always on"
+            },
+            {
+              "value": "hits",
+              "label": "hits: every 0.4 s"
+            }
+          ],
+          "default": "held",
+          "hint": "Held: always torn, with new bands every other frame. Hits: a tear of 4 frames that dies away, every 0.4 seconds."
+        }
+      ]
+    },
+    {
+      "id": "C07",
+      "name": "Grain, dust and haze",
+      "group": "Lens, camera and print",
+      "kind": "browser",
+      "about": "A worn surface over the picture: generated grain that changes every other frame, dust, scratches and fibres, some still and some moving, a photographed scratch sheet that shifts every 0.4 seconds, a cloudy haze and a vignette.",
+      "address": "#C07",
+      "source": "app/src/reel/fx/Texture.tsx: Texture props grain, dust, sheet (haze 0.5 and vignette 0.35 as in the films)",
+      "usedIn": "The square films (15 s Main and 30 s Main30)",
+      "sampleFootage": "wait",
+      "takesFootage": true,
+      "params": [
+        {
+          "key": "grain",
+          "label": "Grain",
+          "type": "range",
+          "min": 0,
+          "max": 3,
+          "step": 0.05,
+          "default": 1
+        },
+        {
+          "key": "dust",
+          "label": "Dust and scratches",
+          "type": "range",
+          "min": 0,
+          "max": 3,
+          "step": 0.05,
+          "default": 1,
+          "hint": "0.9 to 1 suits dark pictures, about 0.45 bright ones."
+        },
+        {
+          "key": "sheet",
+          "label": "Scratch sheet",
+          "type": "range",
+          "min": 0,
+          "max": 2,
+          "step": 0.05,
+          "default": 0.6,
+          "hint": "Around 0.5 to 0.6 stays in the background."
+        }
+      ]
+    },
+    {
+      "id": "C08",
+      "name": "Grain, dust and scratch sheet",
+      "group": "Lens, camera and print",
+      "kind": "browser",
+      "about": "A worn print's surface over the finished picture: photographed grain, new every other frame and faint even in the blacks, dust, scratches and fibres, a photographed scratch sheet that shifts every 0.4 seconds, a vignette and an exposure that dips now and then.",
+      "address": "#C08",
+      "source": "app/src/reel/dc/Film.tsx: Film props grain, dust, sheet, vignette, flicker",
+      "usedIn": "Reel (44 s, 4K) and its director's cut",
+      "sampleFootage": "wait",
+      "takesFootage": true,
+      "params": [
+        {
+          "key": "grain",
+          "label": "Grain",
+          "type": "range",
+          "min": 0,
+          "max": 3,
+          "step": 0.05,
+          "default": 1,
+          "hint": "0.8 to 1 is an ordinary print."
+        },
+        {
+          "key": "dust",
+          "label": "Dust and scratches",
+          "type": "range",
+          "min": 0,
+          "max": 3,
+          "step": 0.05,
+          "default": 1,
+          "hint": "0.3 to 1 reads as a used print."
+        },
+        {
+          "key": "sheet",
+          "label": "Scratch sheet",
+          "type": "range",
+          "min": 0,
+          "max": 2,
+          "step": 0.05,
+          "default": 0.8,
+          "hint": "Up to about 0.8 stays in the background."
+        },
+        {
+          "key": "vignette",
+          "label": "Vignette",
+          "type": "range",
+          "min": 0,
+          "max": 1,
+          "step": 0.01,
+          "default": 0.55
+        },
+        {
+          "key": "flicker",
+          "label": "Flicker",
+          "type": "range",
+          "min": 0,
+          "max": 1.5,
+          "step": 0.05,
+          "default": 0.6,
+          "hint": "How much the exposure wavers. 0.15 to 0.9 stays believable."
+        }
+      ]
+    },
+    {
+      "id": "C09",
+      "name": "Rough print wear",
+      "group": "Lens, camera and print",
+      "kind": "browser",
+      "about": "Wear printed into the picture: coarse grain, a scratched sheet lit over the picture and laid dark into it, and scratches down the gate that stay a few frames and then move. A new piece of the sheet every other frame.",
+      "address": "#C09",
+      "source": "app/src/reel/dc/Footage.tsx: Footage prop rough (Rough)",
+      "usedIn": "Reel (44 s, 4K) and its director's cut",
+      "sampleFootage": "engine",
+      "takesFootage": true,
+      "params": [
+        {
+          "key": "rough",
+          "label": "Wear",
+          "type": "range",
+          "min": 0,
+          "max": 2,
+          "step": 0.05,
+          "default": 0.9,
+          "hint": "Around 0.5 to 1 reads as a used print."
+        }
+      ]
+    },
+    {
+      "id": "C10",
+      "name": "Light leak",
+      "group": "Lens, camera and print",
+      "kind": "browser",
+      "about": "Daylight leaking in through a gap in the camera: it floods in from one edge, white where it is strongest, then yellow, orange and deep red as it thins, its edge bent by noise. A new leak comes every second, each from its own side.",
+      "address": "#C10",
+      "source": "app/src/reel/dc/Film.tsx: Film prop leak { amount, seed } (Leak)",
+      "usedIn": "Reel, director's cut only",
+      "sampleFootage": "dig",
+      "takesFootage": true,
+      "params": [
+        {
+          "key": "amount",
+          "label": "Amount",
+          "type": "range",
+          "min": 0,
+          "max": 1,
+          "step": 0.01,
+          "default": 0.8,
+          "hint": "How much of the frame it floods. 0.45 to 0.85 is a strong leak."
+        },
+        {
+          "key": "rhythm",
+          "label": "Rhythm",
+          "type": "select",
+          "options": [
+            {
+              "value": "flash",
+              "label": "flash: gone in 6 frames"
+            },
+            {
+              "value": "held",
+              "label": "held: always on"
+            }
+          ],
+          "default": "flash",
+          "hint": "Flash: each leak flares and fades within 6 frames. Held: always on. Either way a new leak comes every second."
+        }
+      ]
+    },
+    {
+      "id": "C11",
+      "name": "Lens chromatic aberration",
+      "group": "Lens, camera and print",
+      "kind": "shader",
+      "about": "The camera's lens fails to bring every colour to one size: red and blue land apart, not at all in the middle of the frame and most in its corners, so bright edges get a red fringe on one side and a blue one on the other. It acts on the light before exposure and grain.",
+      "address": "#C11",
+      "source": "engine/crt/gl/shaders.ts (final): uCA; engine/crt/gl/look.ts Lens.ca",
+      "usedIn": "CRT film, vector film, grid loop (0.016 on the clean picture, less as the camera nears the cells; 0.014 to 0.02 in most shots, 0.035 to 0.05 in a few held ones, about 0.1 on the worst frame of a cut)",
+      "sampleFootage": "far",
+      "takesFootage": true,
+      "params": [
+        {
+          "key": "ca",
+          "label": "Aberration",
+          "type": "range",
+          "min": 0,
+          "max": 0.2,
+          "step": 0.001,
+          "default": 0.05,
+          "hint": "Without this filter the lens has 0.016, red and blue about 12 px apart in the corners of a 1280-wide frame, and less when the camera is close to the tube. 0.05 is strong, about 36 px, and 0.1 is extreme."
+        }
+      ]
+    },
+    {
+      "id": "D01",
+      "name": "Pull through",
+      "group": "Transitions",
+      "kind": "shader",
+      "about": "The camera is pulled through the picture: the outgoing picture rushes at the lens, smearing and splitting into its colours, and on the cut the next one opens small and far in the middle and comes up to meet it. A rim of bent glass marks where the two meet.",
+      "note": "It plays in a loop: the chosen video holds, gives way to one of the sample videos, and comes back.",
+      "address": "#D01",
+      "source": "engine/machina/gl/shaders.ts (warp): through; engine/machina/film.ts Enter \"through\"",
+      "usedIn": "vector film, standard cut (pre 6, post 9)",
+      "sampleFootage": "chase",
+      "takesFootage": true,
+      "params": [
+        {
+          "key": "slow",
+          "label": "Slower",
+          "type": "range",
+          "min": 1,
+          "max": 10,
+          "step": 0.5,
+          "default": 1,
+          "hint": "Stretches the transition: at 1 it takes its natural length, under a second, at 10 ten times as long."
+        },
+        {
+          "key": "amount",
+          "label": "Amount",
+          "type": "range",
+          "min": 0.3,
+          "max": 2,
+          "step": 0.05,
+          "default": 1,
+          "hint": "How hard the picture rushes at the lens."
+        }
+      ]
+    },
+    {
+      "id": "D02",
+      "name": "Whip",
+      "group": "Transitions",
+      "kind": "shader",
+      "about": "The two pictures are one strip pulled through the frame: slowly, very fast across the cut, slowly again. While it moves, its middle runs ahead of its edges and smears, the colours trailing one behind another.",
+      "note": "It plays in a loop: the chosen video holds, gives way to one of the sample videos, and comes back.",
+      "address": "#D02",
+      "source": "engine/machina/gl/shaders.ts (warp): whip; engine/machina/film.ts Enter \"whip\"",
+      "usedIn": "vector film, standard cut (pre 5, post 6)",
+      "sampleFootage": "chase",
+      "takesFootage": true,
+      "params": [
+        {
+          "key": "slow",
+          "label": "Slower",
+          "type": "range",
+          "min": 1,
+          "max": 10,
+          "step": 0.5,
+          "default": 1,
+          "hint": "Stretches the transition: at 1 it takes its natural length, under a second, at 10 ten times as long."
+        },
+        {
+          "key": "dir",
+          "label": "Direction",
+          "type": "select",
+          "options": [
+            {
+              "value": "right",
+              "label": "right"
+            },
+            {
+              "value": "left",
+              "label": "left"
+            },
+            {
+              "value": "down",
+              "label": "down"
+            },
+            {
+              "value": "up",
+              "label": "up"
+            }
+          ],
+          "default": "right"
+        }
+      ]
+    },
+    {
+      "id": "D03",
+      "name": "Paint drag",
+      "group": "Transitions",
+      "kind": "shader",
+      "about": "A line crosses the frame with the next picture behind it, and that picture's last column is dragged out ahead of the line like wet paint under a blade, ragged at its end, each colour pulled a different length.",
+      "note": "It plays in a loop: the chosen video holds, gives way to one of the sample videos, and comes back.",
+      "address": "#D03",
+      "source": "engine/machina/gl/shaders.ts (warp): drag; engine/machina/film.ts Enter \"drag\"",
+      "usedIn": "vector film, standard cut (pre 4, post 6)",
+      "sampleFootage": "chase",
+      "takesFootage": true,
+      "params": [
+        {
+          "key": "slow",
+          "label": "Slower",
+          "type": "range",
+          "min": 1,
+          "max": 10,
+          "step": 0.5,
+          "default": 1,
+          "hint": "Stretches the transition: at 1 it takes its natural length, under a second, at 10 ten times as long."
+        },
+        {
+          "key": "dir",
+          "label": "Direction",
+          "type": "select",
+          "options": [
+            {
+              "value": "right",
+              "label": "right"
+            },
+            {
+              "value": "left",
+              "label": "left"
+            },
+            {
+              "value": "down",
+              "label": "down"
+            },
+            {
+              "value": "up",
+              "label": "up"
+            }
+          ],
+          "default": "down"
+        }
+      ]
+    },
+    {
+      "id": "D04",
+      "name": "Glitch",
+      "group": "Transitions",
+      "kind": "shader",
+      "about": "The frame comes apart into blocks that go over to the next picture: bands thrown sideways, blocks pushed out of place with their colours apart. Two frames before the cut the next picture flashes in, and just after it the old one flashes back.",
+      "note": "It plays in a loop: the chosen video holds, gives way to one of the sample videos, and comes back.",
+      "address": "#D04",
+      "source": "engine/machina/gl/shaders.ts (warp): glitch; engine/machina/film.ts Enter \"glitch\", during()",
+      "usedIn": "vector film, choir cut (pre 4, post 6)",
+      "sampleFootage": "chase",
+      "takesFootage": true,
+      "params": [
+        {
+          "key": "slow",
+          "label": "Slower",
+          "type": "range",
+          "min": 1,
+          "max": 10,
+          "step": 0.5,
+          "default": 1,
+          "hint": "Stretches the transition: at 1 it takes its natural length, under a second, at 10 ten times as long."
+        },
+        {
+          "key": "amount",
+          "label": "Amount",
+          "type": "range",
+          "min": 0,
+          "max": 1.5,
+          "step": 0.05,
+          "default": 1,
+          "hint": "How badly the blocks and the signal break up."
+        }
+      ]
+    },
+    {
+      "id": "D05",
+      "name": "Roll",
+      "group": "Transitions",
+      "kind": "shader",
+      "about": "The vertical hold lets go: the picture slips off the glass, slowly then fast, and the next one follows it in with the black bar between them, runs a little too far and is caught. The lines beside the bar lean.",
+      "note": "It plays in a loop: the chosen video holds, gives way to one of the sample videos, and comes back.",
+      "address": "#D05",
+      "source": "engine/machina/gl/shaders.ts (warp): roll; engine/machina/film.ts Enter \"roll\"",
+      "usedIn": "vector film, choir cut (its first version: pre 5, post 7)",
+      "sampleFootage": "chase",
+      "takesFootage": true,
+      "params": [
+        {
+          "key": "slow",
+          "label": "Slower",
+          "type": "range",
+          "min": 1,
+          "max": 10,
+          "step": 0.5,
+          "default": 1,
+          "hint": "Stretches the transition: at 1 it takes its natural length, under a second, at 10 ten times as long."
+        },
+        {
+          "key": "dir",
+          "label": "Direction",
+          "type": "select",
+          "options": [
+            {
+              "value": "down",
+              "label": "down"
+            },
+            {
+              "value": "up",
+              "label": "up"
+            }
+          ],
+          "default": "down"
+        }
+      ]
+    },
+    {
+      "id": "D06",
+      "name": "Scan",
+      "group": "Transitions",
+      "kind": "shader",
+      "about": "The next picture is written over the last one line by line from the top, as a slow terminal redraws its screen: a bright line travels down the glass, the new picture above it still shaking into place, the old one below it going dim.",
+      "note": "It plays in a loop: the chosen video holds, gives way to one of the sample videos, and comes back.",
+      "address": "#D06",
+      "source": "engine/machina/gl/shaders.ts (warp): scan; engine/machina/film.ts Enter \"scan\"",
+      "usedIn": "vector film, choir cut (its first version: pre 2, post 6)",
+      "sampleFootage": "chase",
+      "takesFootage": true,
+      "params": [
+        {
+          "key": "slow",
+          "label": "Slower",
+          "type": "range",
+          "min": 1,
+          "max": 10,
+          "step": 0.5,
+          "default": 1,
+          "hint": "Stretches the transition: at 1 it takes its natural length, under a second, at 10 ten times as long."
+        }
+      ]
+    },
+    {
+      "id": "D07",
+      "name": "Power",
+      "group": "Transitions",
+      "kind": "shader",
+      "about": "One picture is switched off and the next switched on, as a tube does it: the outgoing picture is squeezed into a bright line across the glass, and on the cut the next one opens out of that line.",
+      "note": "It plays in a loop: the chosen video holds, gives way to one of the sample videos, and comes back.",
+      "address": "#D07",
+      "source": "engine/machina/gl/shaders.ts (warp): power; engine/machina/film.ts Enter \"power\"",
+      "usedIn": "vector film, choir cut (pre 5, post 7)",
+      "sampleFootage": "chase",
+      "takesFootage": true,
+      "params": [
+        {
+          "key": "slow",
+          "label": "Slower",
+          "type": "range",
+          "min": 1,
+          "max": 10,
+          "step": 0.5,
+          "default": 1,
+          "hint": "Stretches the transition: at 1 it takes its natural length, under a second, at 10 ten times as long."
+        },
+        {
+          "key": "at",
+          "label": "Line position",
+          "type": "range",
+          "min": 0.1,
+          "max": 0.9,
+          "step": 0.01,
+          "default": 0.5,
+          "hint": "Where the line forms, as a share of the picture's height from the top. 0.5 is the middle."
+        }
+      ]
+    },
+    {
+      "id": "D08",
+      "name": "Ring of bent light",
+      "group": "Transitions",
+      "kind": "shader",
+      "about": "A ring of glass runs out from the middle of the frame and bends what lies under it toward the centre, each colour a little more than the last. A new ring starts about once a second, less often when it runs out slowly.",
+      "address": "#D08",
+      "source": "engine/machina/gl/shaders.ts (warp): ring (uRing, uRingAt); engine/machina/film.ts Spec.ring",
+      "usedIn": "vector film (strength 0.02 to 0.03, ten frames)",
+      "sampleFootage": "above",
+      "takesFootage": true,
+      "params": [
+        {
+          "key": "strength",
+          "label": "Strength",
+          "type": "range",
+          "min": 0,
+          "max": 0.12,
+          "step": 0.001,
+          "default": 0.03,
+          "hint": "How far the ring bends the picture under it."
+        },
+        {
+          "key": "len",
+          "label": "Duration (frames)",
+          "type": "range",
+          "min": 4,
+          "max": 60,
+          "step": 1,
+          "default": 10,
+          "hint": "Frames the ring takes to run out and fade."
+        },
+        {
+          "key": "width",
+          "label": "Width",
+          "type": "range",
+          "min": 0.01,
+          "max": 0.2,
+          "step": 0.005,
+          "default": 0.05,
+          "hint": "Width of the ring, as a share of the frame's width."
+        }
+      ]
+    },
+    {
+      "id": "D09",
+      "name": "Static cut",
+      "group": "Transitions",
+      "kind": "shader",
+      "about": "A change of channel: a hard cut in which the old picture is lost to the noise of an empty channel and the new one comes out of it, overbright for a moment.",
+      "note": "It plays in a loop: the chosen video holds, gives way to one of the sample videos, and comes back.",
+      "address": "#D09",
+      "source": "engine/machina/film.ts Enter \"static\", during(); engine/crt/gl/shaders.ts (SIGNAL) uStatic",
+      "usedIn": "vector film, choir cut (pre 4, post 6), grid loop (pre 2, post 3)",
+      "sampleFootage": "chase",
+      "takesFootage": true,
+      "params": [
+        {
+          "key": "slow",
+          "label": "Slower",
+          "type": "range",
+          "min": 1,
+          "max": 10,
+          "step": 0.5,
+          "default": 1,
+          "hint": "Stretches the transition: at 1 it takes its natural length, under a second, at 10 ten times as long."
+        },
+        {
+          "key": "amount",
+          "label": "Flash",
+          "type": "range",
+          "min": 0,
+          "max": 1.5,
+          "step": 0.05,
+          "default": 1,
+          "hint": "How much the picture brightens round the change. The noise itself stays the same."
+        }
+      ]
+    },
+    {
+      "id": "D10",
+      "name": "Tape cut",
+      "group": "Transitions",
+      "kind": "shader",
+      "about": "An edit on a worn tape: a hard cut where the heads lose the track of the old picture, which tears, smears and fills with snow, and find the new one overbright, its top lines still leaning.",
+      "note": "It plays in a loop: the chosen video holds, gives way to one of the sample videos, and comes back.",
+      "address": "#D10",
+      "source": "engine/machina/film.ts Enter \"tape\", during(); engine/crt/gl/shaders.ts (SIGNAL) uTape, uTrack",
+      "usedIn": "vector film, choir cut (pre 5, post 7)",
+      "sampleFootage": "chase",
+      "takesFootage": true,
+      "params": [
+        {
+          "key": "slow",
+          "label": "Slower",
+          "type": "range",
+          "min": 1,
+          "max": 10,
+          "step": 0.5,
+          "default": 1,
+          "hint": "Stretches the transition: at 1 it takes its natural length, under a second, at 10 ten times as long."
+        },
+        {
+          "key": "amount",
+          "label": "Amount",
+          "type": "range",
+          "min": 0,
+          "max": 1.5,
+          "step": 0.05,
+          "default": 1,
+          "hint": "How hard the lines tear and how bright the new picture lands."
+        }
+      ]
+    },
+    {
+      "id": "E01",
+      "name": "Slot mask",
+      "group": "Tube and screens",
+      "kind": "shader",
+      "about": "A fine colour tube: behind its slot mask every cell is a red, green or blue lamp, in rows staggered like bricks, under 480 scan lines. It is the tube the other filters are shown on, unless another tube is in the stack.",
+      "note": "Closer takes the camera in to a handful of cells. They are lamps: the glow follows the cells in view, and close up the camera stops down so they stay red, green and blue.",
+      "address": "#E01",
+      "source": "engine/crt/gl/shaders.ts (tube); engine/crt/gl/look.ts TUBE; engine/machina/presets.ts KIND, crt(); engine/crt/presets.ts look(), glowFor()",
+      "usedIn": "CRT film (every shot on the set's own tube), vector film (most of both cuts)",
+      "sampleFootage": "lamp",
+      "takesFootage": true,
+      "params": [
+        {
+          "key": "closer",
+          "label": "Closer",
+          "type": "range",
+          "min": 0,
+          "max": 1,
+          "step": 0.01,
+          "default": 0.6,
+          "hint": "Moves the camera in toward the glass. 0 keeps the framing of the rest of the stack. At 1 a handful of cells or lines fill the frame. To make the cells or lines larger without moving in, use Scale."
+        },
+        {
+          "key": "scale",
+          "label": "Scale",
+          "type": "range",
+          "min": 1,
+          "max": 8,
+          "step": 0.1,
+          "default": 1,
+          "hint": "Makes the tube's own cells and scan lines larger, so fewer of them cross the same picture, without moving the camera or the picture. 1 is the tube as it is. With Closer at 0, around 3 the cells show plainly; at Fast quality it takes about 5."
+        },
+        {
+          "key": "depth",
+          "label": "Depth",
+          "type": "range",
+          "min": 0,
+          "max": 3,
+          "step": 0.05,
+          "default": 1,
+          "hint": "How hard the cells and scan lines are cut into the picture: darker gaps and tighter, brighter cells above 1, an even picture at 0. 1 is the tube as it is; 2 makes the structure hard to miss. The picture keeps about the same overall brightness, so its brightest parts burn out sooner."
+        }
+      ]
+    },
+    {
+      "id": "E02",
+      "name": "Aperture grille",
+      "group": "Tube and screens",
+      "kind": "shader",
+      "about": "A colour tube with an aperture grille: unbroken stripes of red, green and blue phosphor run from top to bottom behind fine wires, so close up the stripes pass straight through the scan lines instead of breaking into cells.",
+      "note": "Closer takes the camera in to a handful of cells. They are lamps: the glow follows the cells in view, and close up the camera stops down so they stay red, green and blue.",
+      "address": "#E02",
+      "source": "engine/crt/gl/shaders.ts (tube); engine/crt/gl/look.ts TUBE; engine/machina/presets.ts KIND, crt(); engine/crt/presets.ts look(), glowFor()",
+      "usedIn": "vector film (the opening chapter, the third, the choir cut and its screens)",
+      "sampleFootage": "lamp",
+      "takesFootage": true,
+      "params": [
+        {
+          "key": "closer",
+          "label": "Closer",
+          "type": "range",
+          "min": 0,
+          "max": 1,
+          "step": 0.01,
+          "default": 0.6,
+          "hint": "Moves the camera in toward the glass. 0 keeps the framing of the rest of the stack. At 1 a handful of cells or lines fill the frame. To make the cells or lines larger without moving in, use Scale."
+        },
+        {
+          "key": "scale",
+          "label": "Scale",
+          "type": "range",
+          "min": 1,
+          "max": 8,
+          "step": 0.1,
+          "default": 1,
+          "hint": "Makes the tube's own cells and scan lines larger, so fewer of them cross the same picture, without moving the camera or the picture. 1 is the tube as it is. With Closer at 0, around 3 the cells show plainly; at Fast quality it takes about 5."
+        },
+        {
+          "key": "depth",
+          "label": "Depth",
+          "type": "range",
+          "min": 0,
+          "max": 3,
+          "step": 0.05,
+          "default": 1,
+          "hint": "How hard the cells and scan lines are cut into the picture: darker gaps and tighter, brighter cells above 1, an even picture at 0. 1 is the tube as it is; 2 makes the structure hard to miss. The picture keeps about the same overall brightness, so its brightest parts burn out sooner."
+        }
+      ]
+    },
+    {
+      "id": "E03",
+      "name": "Portable set",
+      "group": "Tube and screens",
+      "kind": "shader",
+      "about": "A small portable set: few, fat cells and few scan lines, cut deep, so the picture looks coarse even from across the room and its cells show from a little way off.",
+      "note": "Closer takes the camera in to a handful of cells. They are lamps: the glow follows the cells in view, and close up the camera stops down so they stay red, green and blue.",
+      "address": "#E03",
+      "source": "engine/crt/gl/shaders.ts (tube); engine/crt/gl/look.ts TUBE; engine/machina/presets.ts KIND, crt(); engine/crt/presets.ts look(), glowFor()",
+      "usedIn": "vector film engine (KIND.coarse; not used in a cut)",
+      "sampleFootage": "lamp",
+      "takesFootage": true,
+      "params": [
+        {
+          "key": "closer",
+          "label": "Closer",
+          "type": "range",
+          "min": 0,
+          "max": 1,
+          "step": 0.01,
+          "default": 0.6,
+          "hint": "Moves the camera in toward the glass. 0 keeps the framing of the rest of the stack. At 1 a handful of cells or lines fill the frame. To make the cells or lines larger without moving in, use Scale."
+        },
+        {
+          "key": "scale",
+          "label": "Scale",
+          "type": "range",
+          "min": 1,
+          "max": 4,
+          "step": 0.1,
+          "default": 1,
+          "hint": "Makes the tube's own cells and scan lines larger, so fewer of them cross the same picture, without moving the camera or the picture. 1 is the tube as it is. With Closer at 0, around 3 the cells show plainly; at Fast quality it takes about 5."
+        },
+        {
+          "key": "depth",
+          "label": "Depth",
+          "type": "range",
+          "min": 0,
+          "max": 3,
+          "step": 0.05,
+          "default": 1,
+          "hint": "How hard the cells and scan lines are cut into the picture: darker gaps and tighter, brighter cells above 1, an even picture at 0. 1 is the tube as it is; 2 makes the structure hard to miss. The picture keeps about the same overall brightness, so its brightest parts burn out sooner."
+        }
+      ]
+    },
+    {
+      "id": "E04",
+      "name": "Deep scan lines",
+      "group": "Tube and screens",
+      "kind": "shader",
+      "about": "The fine slot mask fed a coarse picture: fewer than half the scan lines, cut deep, so from afar the picture is made of horizontal lines with black between them, and close up the cells gather into bands along the lines.",
+      "note": "Closer takes the camera in to a handful of cells. They are lamps: the glow follows the cells in view, and close up the camera stops down so they stay red, green and blue.",
+      "address": "#E04",
+      "source": "engine/crt/gl/shaders.ts (tube); engine/crt/gl/look.ts TUBE; engine/machina/presets.ts KIND, crt(); engine/crt/presets.ts look(), glowFor()",
+      "usedIn": "CRT film (LINES: its fourth chapter), vector film (its second and fourth chapters, the choir cut's screens)",
+      "sampleFootage": "lamp",
+      "takesFootage": true,
+      "params": [
+        {
+          "key": "closer",
+          "label": "Closer",
+          "type": "range",
+          "min": 0,
+          "max": 1,
+          "step": 0.01,
+          "default": 0.6,
+          "hint": "Moves the camera in toward the glass. 0 keeps the framing of the rest of the stack. At 1 a handful of cells or lines fill the frame. To make the cells or lines larger without moving in, use Scale."
+        },
+        {
+          "key": "scale",
+          "label": "Scale",
+          "type": "range",
+          "min": 1,
+          "max": 6,
+          "step": 0.1,
+          "default": 1,
+          "hint": "Makes the scan lines thicker and fewer, and the cells along them larger, without moving the camera or the picture. 1 is the tube as it is. Around 2.5 the lines stand out from across the room."
+        },
+        {
+          "key": "depth",
+          "label": "Depth",
+          "type": "range",
+          "min": 0,
+          "max": 3,
+          "step": 0.05,
+          "default": 1,
+          "hint": "How hard the cells and scan lines are cut into the picture: darker gaps and tighter, brighter cells above 1, an even picture at 0. 1 is the tube as it is; 2 makes the structure hard to miss. The picture keeps about the same overall brightness, so its brightest parts burn out sooner."
+        }
+      ]
+    },
+    {
+      "id": "E05",
+      "name": "Monochrome monitor",
+      "group": "Tube and screens",
+      "kind": "shader",
+      "about": "A monochrome monitor: one phosphor and no mask, so the picture is in one colour on an even sheet of light, with only its scan lines, a slightly soft trace and more light scattered in the glass.",
+      "note": "Closer takes the camera in until a few scan lines fill the frame. There are no cells, however close it goes, and the glow follows what is in view.",
+      "address": "#E05",
+      "source": "engine/crt/gl/shaders.ts (tube); engine/crt/gl/look.ts TUBE; engine/machina/presets.ts KIND, crt(); engine/crt/presets.ts look(), glowFor()",
+      "usedIn": "CRT film (green and amber), vector film, both cuts (all three; blue-white under the scan processor)",
+      "sampleFootage": "lamp",
+      "takesFootage": true,
+      "params": [
+        {
+          "key": "colour",
+          "label": "Phosphor",
+          "type": "select",
+          "options": [
+            {
+              "value": "green",
+              "label": "green"
+            },
+            {
+              "value": "amber",
+              "label": "amber"
+            },
+            {
+              "value": "white",
+              "label": "blue-white"
+            }
+          ],
+          "default": "green"
+        },
+        {
+          "key": "closer",
+          "label": "Closer",
+          "type": "range",
+          "min": 0,
+          "max": 1,
+          "step": 0.01,
+          "default": 0.6,
+          "hint": "Moves the camera in toward the glass. 0 keeps the framing of the rest of the stack. At 1 a handful of cells or lines fill the frame. To make the cells or lines larger without moving in, use Scale."
+        },
+        {
+          "key": "scale",
+          "label": "Scale",
+          "type": "range",
+          "min": 1,
+          "max": 6,
+          "step": 0.1,
+          "default": 1,
+          "hint": "Makes the scan lines thicker and fewer without moving the camera or the picture. 1 is the monitor as it is. Around 3 the lines show plainly at every quality."
+        },
+        {
+          "key": "depth",
+          "label": "Depth",
+          "type": "range",
+          "min": 0,
+          "max": 3,
+          "step": 0.05,
+          "default": 1,
+          "hint": "How hard the scan lines are cut into the picture: darker gaps and a tighter, brighter trace above 1, an even sheet of light at 0. 1 is the monitor as it is; 2 makes the lines hard to miss. The picture keeps about the same overall brightness, so its brightest parts burn out sooner."
+        }
+      ]
+    },
+    {
+      "id": "E06",
+      "name": "Beam shutter",
+      "group": "Tube and screens",
+      "kind": "shader",
+      "about": "The tube as a fast shutter sees it: the beam writes the picture line by line and each line fades almost at once, so the camera catches a bright band where the beam has just been, with afterglow above it. Shown on a tube with deep scan lines, seen from one side.",
+      "address": "#E06",
+      "source": "engine/crt/gl/shaders.ts (tube): uShutter, uShutterAt, uShutterFall; engine/crt/presets.ts SHUTTER()",
+      "usedIn": "CRT film (speed 0.042 to 0.2 a frame, fall 4.5 to 7)",
+      "sampleFootage": "wait",
+      "takesFootage": true,
+      "params": [
+        {
+          "key": "speed",
+          "label": "Beam speed",
+          "type": "range",
+          "min": 0,
+          "max": 0.5,
+          "step": 0.002,
+          "default": 0.2,
+          "hint": "Share of the picture's height the beam travels each frame. 0 holds the band still."
+        },
+        {
+          "key": "fall",
+          "label": "Fade speed",
+          "type": "range",
+          "min": 1,
+          "max": 20,
+          "step": 0.1,
+          "default": 7,
+          "hint": "How fast the lines above the beam die away. Lower values leave a longer afterglow, like a slower phosphor."
+        },
+        {
+          "key": "amount",
+          "label": "Strength",
+          "type": "range",
+          "min": 0,
+          "max": 1,
+          "step": 0.01,
+          "default": 1,
+          "hint": "0: an ordinary exposure, the whole picture lit. 1: only the band and its afterglow."
+        }
+      ]
+    },
+    {
+      "id": "E07",
+      "name": "Wall of screens",
+      "group": "Tube and screens",
+      "kind": "shader",
+      "about": "The picture on the screens of a photographed place: a wall of security monitors, a shop window of sets, an oscilloscope, a car's dashboard or an arcade cabinet. Each screen keeps a little of its glass, swells toward its middle, dims toward its rim and throws its light round it.",
+      "note": "The frame is 16:9 here, whatever the shape of your video. Span all screens changes only the places with more than one screen.",
+      "address": "#E07",
+      "source": "engine/machina/gl/shaders.ts (room); engine/machina/gl/look.ts Room, roomUniforms; engine/machina/presets.ts inPlace, onScreens, partsOf; engine/machina/places.ts",
+      "usedIn": "vector film (both cuts)",
+      "sampleFootage": "look",
+      "takesFootage": true,
+      "params": [
+        {
+          "key": "place",
+          "label": "Place",
+          "type": "select",
+          "options": [
+            {
+              "value": "wall",
+              "label": "16 security monitors"
+            },
+            {
+              "value": "shop",
+              "label": "9 sets in a shop window"
+            },
+            {
+              "value": "scope",
+              "label": "oscilloscope"
+            },
+            {
+              "value": "dash",
+              "label": "car dashboard"
+            },
+            {
+              "value": "arcade",
+              "label": "arcade cabinet"
+            }
+          ],
+          "default": "wall"
+        },
+        {
+          "key": "across",
+          "label": "Span all screens",
+          "type": "toggle",
+          "default": false,
+          "hint": "One picture cut across all the screens, instead of the whole picture in each."
+        }
+      ]
+    },
+    {
+      "id": "E08",
+      "name": "TV switch-on",
+      "group": "Tube and screens",
+      "kind": "browser",
+      "about": "An old television switched on with a tape running: a spot of light in the middle of the glass is drawn out into a line, which opens into a picture far too bright and a little too large that overshoots and steadies. It repeats, the set dark for 0.4 seconds before each switch-on.",
+      "address": "#E08",
+      "source": "app/src/reel/dc/Footage.tsx: Footage props tube, power, aspect, soft (Crt, WARM_UP, tubeFace)",
+      "usedIn": "Reel, director's cut only",
+      "sampleFootage": "far",
+      "takesFootage": true,
+      "params": [
+        {
+          "key": "every",
+          "label": "Every (s)",
+          "type": "range",
+          "min": 1.5,
+          "max": 8,
+          "step": 0.5,
+          "default": 3,
+          "hint": "Seconds from one switch-on to the next, the 0.4 seconds of dark included."
+        },
+        {
+          "key": "aspect",
+          "label": "Set",
+          "type": "select",
+          "options": [
+            {
+              "value": "4:3",
+              "label": "4:3 television"
+            },
+            {
+              "value": "frame",
+              "label": "monitor in the frame's shape"
+            }
+          ],
+          "default": "frame"
+        },
+        {
+          "key": "soft",
+          "label": "Soft edge",
+          "type": "range",
+          "min": 0,
+          "max": 1,
+          "step": 0.01,
+          "default": 1,
+          "hint": "How softly the picture fades toward the edge of the glass, and how much light spills into the dark round it."
+        },
+        {
+          "key": "tape",
+          "label": "Worn tape",
+          "type": "toggle",
+          "default": false,
+          "hint": "Plays the picture off a worn VHS tape, as the Worn tape filter, B17, does, its tracking settling after each switch-on."
+        }
+      ]
+    },
+    {
+      "id": "F01",
+      "name": "Thermal bars",
+      "group": "One-offs",
+      "kind": "browser",
+      "about": "A thermal read-out built from bars: the frame is cut into columns, each samples the heat with its own vertical slip and stretch, and equal readings merge into bands in 20 heat colours, like stretched pixels.",
+      "note": "The heat is read from the picture's brightness on a coarse grid, so fine detail does not show.",
+      "address": "#F01",
+      "source": "app/src/reel/kit/Thermal.tsx: Thermal props field, cols, cell, slip",
+      "usedIn": "The square films (scene S07 Heat)",
+      "sampleFootage": "burst",
+      "takesFootage": true,
+      "firstOnly": true,
+      "params": [
+        {
+          "key": "cols",
+          "label": "Columns",
+          "type": "range",
+          "min": 8,
+          "max": 120,
+          "step": 1,
+          "default": 48,
+          "hint": "48 to 64 keeps the bars readable."
+        },
+        {
+          "key": "cell",
+          "label": "Sample height (px)",
+          "type": "range",
+          "min": 3,
+          "max": 40,
+          "step": 1,
+          "default": 10,
+          "hint": "Height of one reading, in pixels of a 1920-wide frame. Smaller gives finer bands."
+        },
+        {
+          "key": "slip",
+          "label": "Slip (px)",
+          "type": "range",
+          "min": 0,
+          "max": 240,
+          "step": 1,
+          "default": 70,
+          "hint": "How far the columns slip up and down against each other, in pixels of a 1920-wide frame."
+        },
+        {
+          "key": "gain",
+          "label": "Heat",
+          "type": "range",
+          "min": 0.3,
+          "max": 3,
+          "step": 0.05,
+          "default": 1,
+          "hint": "The heat is the picture's brightness times this."
+        }
+      ]
+    },
+    {
+      "id": "F03",
+      "name": "Depth rig",
+      "group": "One-offs",
+      "kind": "browser",
+      "about": "A camera in front of planes at different depths: each is scaled and shifted by true perspective and softened by its distance from the focus, so a camera move gives parallax and a focus pull reads as a real lens. Out-of-focus specks float in front of the picture and behind it.",
+      "note": "The picture is a card smaller than the frame, so the specks behind it can be seen. The camera's move takes one loop of the video, or 8 seconds if the video is longer.",
+      "address": "#F03",
+      "source": "app/src/reel/kit/Depth.tsx: Camera, Plane, Motes",
+      "usedIn": "The 30 s square film (Main30)",
+      "sampleFootage": "look",
+      "takesFootage": true,
+      "params": [
+        {
+          "key": "aperture",
+          "label": "Aperture",
+          "type": "range",
+          "min": 0,
+          "max": 8,
+          "step": 0.1,
+          "default": 2.4,
+          "hint": "How quickly things soften away from the focus. 2.4 is gentle, and around 5.5 the depth is shallow."
+        },
+        {
+          "key": "move",
+          "label": "Camera move",
+          "type": "range",
+          "min": 0,
+          "max": 4,
+          "step": 0.05,
+          "default": 1,
+          "hint": "How far the camera drifts and pushes in. 1 is a gentle drift."
+        },
+        {
+          "key": "focus",
+          "label": "Focus",
+          "type": "select",
+          "options": [
+            {
+              "value": "pull",
+              "label": "pull to the near specks and back"
+            },
+            {
+              "value": "footage",
+              "label": "held on the picture"
+            },
+            {
+              "value": "far",
+              "label": "held on the far specks"
+            }
+          ],
+          "default": "pull"
+        }
+      ]
+    },
+    {
+      "id": "F04",
+      "name": "Time split",
+      "group": "One-offs",
+      "kind": "browser",
+      "about": "The picture recorded twice, a moment before and a moment after: the earlier in orange, the later in blue, added together. Whatever holds still stays grey and whatever moves comes apart into the two colours, like a lens fringe in time instead of space.",
+      "address": "#F04",
+      "source": "app/src/reel/dc/Footage.tsx: Footage prop split",
+      "usedIn": "Reel, director's cut only",
+      "sampleFootage": "dig",
+      "takesFootage": true,
+      "firstOnly": true,
+      "params": [
+        {
+          "key": "split",
+          "label": "Split (s)",
+          "type": "range",
+          "min": 0,
+          "max": 0.3,
+          "step": 0.005,
+          "default": 0.05,
+          "hint": "Seconds before and after the moment. Around 0.05 reads as a tremor, and more pulls moving things apart."
+        }
+      ]
+    },
+    {
+      "id": "F05",
+      "name": "Echo",
+      "group": "One-offs",
+      "kind": "browser",
+      "about": "Earlier moments of the picture left burning in, as on a long exposure: each is laid over it so only what is brighter shows, and each is fainter than the one after it. Sparks and lights become streaks.",
+      "note": "Each echo is another copy of the video playing, so many echoes are heavy on a slow computer.",
+      "address": "#F05",
+      "source": "app/src/reel/dc/Footage.tsx: Footage props echo, echoGap",
+      "usedIn": "Reel, director's cut only",
+      "sampleFootage": "wait",
+      "takesFootage": true,
+      "firstOnly": true,
+      "params": [
+        {
+          "key": "echo",
+          "label": "Echoes",
+          "type": "range",
+          "min": 0,
+          "max": 12,
+          "step": 1,
+          "default": 6,
+          "hint": "How many earlier moments stay in the picture."
+        },
+        {
+          "key": "echoGap",
+          "label": "Gap (s)",
+          "type": "range",
+          "min": 0.02,
+          "max": 0.4,
+          "step": 0.01,
+          "default": 0.1,
+          "hint": "Seconds between the moments."
+        }
+      ]
+    },
+    {
+      "id": "F06",
+      "name": "Rolling shutter",
+      "group": "One-offs",
+      "kind": "browser",
+      "about": "A camera that reads its frame out line by line from the top: each thin band of the picture shows a turning wheel a little later than the band above it, so its spokes bend like blades.",
+      "note": "It has a subject of its own, a spoked wheel, and does not use your video. It plays in a loop of 4 seconds.",
+      "address": "#F06",
+      "source": "app/src/reel/dc/Footage.tsx: Cutout prop shutter",
+      "usedIn": "Reel, director's cut only",
+      "sampleFootage": "look",
+      "takesFootage": false,
+      "firstOnly": true,
+      "params": [
+        {
+          "key": "speed",
+          "label": "Speed (°/frame)",
+          "type": "range",
+          "min": 0,
+          "max": 60,
+          "step": 0.5,
+          "default": 24,
+          "hint": "Degrees the wheel turns in one frame."
+        },
+        {
+          "key": "readout",
+          "label": "Read-out (frames)",
+          "type": "range",
+          "min": 0,
+          "max": 5,
+          "step": 0.05,
+          "default": 3.4,
+          "hint": "Frames the read-out takes. The longer it takes, the further the wheel turns while the frame is read, and the more the spokes bend."
+        },
+        {
+          "key": "field",
+          "label": "Background",
+          "type": "select",
+          "options": [
+            {
+              "value": "ink",
+              "label": "black"
+            },
+            {
+              "value": "yellow",
+              "label": "yellow"
+            },
+            {
+              "value": "blue",
+              "label": "blue"
+            }
+          ],
+          "default": "ink"
+        }
+      ]
+    }
+  ]
+}

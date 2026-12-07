@@ -1,0 +1,9 @@
+node_modules
+out
+.DS_Store
+.env
+*.log
+.vercel
+app/dist
+app/dist-reel
+app/.media

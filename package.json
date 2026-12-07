@@ -1,0 +1,59 @@
+{
+  "name": "vhs-productions",
+  "version": "1.0.0",
+  "description": "69 analogue video filters for the browser (VHS tape, CRT tubes, video-synth instruments, lens, film, transitions) with the editor from vhs.productions. WebGL 2 shaders and React components, made to be used by motion designers and their coding agents.",
+  "private": true,
+  "license": "MIT",
+  "author": "Dmitry Kurash (https://x.com/dmitrykurash)",
+  "homepage": "https://www.vhs.productions",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/dmitrykurash/vhs-productions.git"
+  },
+  "keywords": [
+    "vhs",
+    "crt",
+    "glsl",
+    "webgl",
+    "shaders",
+    "video-filters",
+    "remotion",
+    "motion-design",
+    "glitch",
+    "analog-video"
+  ],
+  "scripts": {
+    "start": "node app/media.mjs && node app/build.mjs --serve",
+    "media": "node app/media.mjs",
+    "build": "node app/media.mjs && node app/build.mjs",
+    "catalogue": "node scripts/catalogue.mjs",
+    "typecheck": "tsc -p tsconfig.json",
+    "check": "node app/media.mjs --check && tsc -p tsconfig.json && node scripts/catalogue.mjs --check && node app/tools/stack-check.mjs && node app/tools/dry-run.mjs && node app/tools/export-check.mjs",
+    "check:page": "node app/tools/smoke.mjs",
+    "check:export": "node app/tools/export-check.mjs",
+    "check:reel": "node app/src/reel/check.mjs",
+    "check:engine": "esbuild app/tools/engine-smoke.ts --bundle --format=iife --outfile=out/engine.js --log-level=error && node scripts/chrome.mjs out/engine.js 1020",
+    "check:engine:calls": "esbuild app/tools/engine-smoke.ts --bundle --format=iife --define:ENGINE_READ_BACK=false --define:ENGINE_BUDGET=2000 --minify-syntax --outfile=out/engine-calls.js --log-level=error && node scripts/chrome.mjs out/engine-calls.js 2160",
+    "vercel": "node app/deploy.mjs"
+  },
+  "dependencies": {
+    "@remotion/player": "4.0.545",
+    "mediabunny": "1.66.0",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "remotion": "4.0.545"
+  },
+  "devDependencies": {
+    "@fontsource/dm-mono": "5.3.1",
+    "@fontsource/dm-sans": "5.3.1",
+    "@remotion/renderer": "4.0.545",
+    "@types/react": "19.3.0",
+    "esbuild": "0.28.1",
+    "happy-dom": "21.0.4",
+    "typescript": "5.9.3",
+    "zod": "4.6.7"
+  },
+  "engines": {
+    "node": "^20.19.0 || ^22.13.0 || >=24"
+  }
+}
