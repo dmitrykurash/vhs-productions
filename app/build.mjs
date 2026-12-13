@@ -24,7 +24,7 @@ import fs from "node:fs";
 import http from "node:http";
 import { createRequire } from "node:module";
 import path from "node:path";
-import { fileURLToPath } from "node:url";
+import { fileURLToPath, pathToFileURL } from "node:url";
 import { copiedFiles, notReadyAll, SERVED_AS } from "./files.mjs";
 
 const DEMO = path.dirname(fileURLToPath(import.meta.url));
@@ -71,7 +71,7 @@ else {
     process.exit(1);
   }
   if (fs.existsSync(reelPluginFile)) {
-    const mod = await import(reelPluginFile);
+    const mod = await import(pathToFileURL(reelPluginFile).href);
     if (typeof mod.reelPlugin !== "function") {
       console.error(`${path.relative(ROOT, reelPluginFile)} does not export reelPlugin().`);
       process.exit(1);
